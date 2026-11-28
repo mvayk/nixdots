@@ -34,6 +34,7 @@ in {
       window_rule=is_fullscreen:1,app_id:steam_app_223470
       layer_rule=no_animation:1,no_blur:1,layer_name:selection
       layer_rule=no_animation:1,no_blur:1,layer_name:wayfreeze
+      window_rule=is_floating:1,app_id:dolphin
     '';
     settings = {
       sloppy_focus = 1;

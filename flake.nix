@@ -16,7 +16,8 @@
     };
 
     mango = {
-      url = "github:mangowm/mango";
+      #url = "github:mangowm/mango";
+      url = "github:mangowm/mango/91b13265bbb988bb4ac03ce470d183e24cbc3d77";
     };
 
     niri = {

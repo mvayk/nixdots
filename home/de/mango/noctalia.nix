@@ -37,14 +37,14 @@
       animation_duration_close = 250;
       animation_duration_focus = 150;
 
-      # gap_inner_horizontal = 14;
-      # gap_inner_vertical = 14;
-      # gap_outer_horizontal = 28;
-      # gap_outer_vertical = 28;
-      gap_inner_horizontal = 0;
-      gap_inner_vertical = 0;
-      gap_outer_horizontal = 0;
-      gap_outer_vertical = 0;
+      gap_inner_horizontal = 3;
+      gap_inner_vertical = 3;
+      gap_outer_horizontal = 7;
+      gap_outer_vertical = 7;
+      # gap_inner_horizontal = 0;
+      # gap_inner_vertical = 0;
+      # gap_outer_horizontal = 0;
+      # gap_outer_vertical = 0;
 
       border_px = 1;
       focus_color = "0xFFFFFFFF";
