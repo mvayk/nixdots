@@ -79,6 +79,7 @@ in {
         pavucontrol
         pamixer
         pulseaudio
+        filezilla
       ];
     })
 

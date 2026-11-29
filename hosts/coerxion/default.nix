@@ -13,7 +13,8 @@
   my.desktop.enable = true;
   my.network.enable = true;
   my.media.enable = true;
-  my.dev.enable = false;
+  my.dev.enable = true;
+  my.dev.editors.terminal.enable = true;
   my.dev.emacs.enable = false;
   my.cli.enable = true;
 
