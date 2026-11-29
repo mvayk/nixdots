@@ -7,9 +7,15 @@
     ./hardware.nix
     ../../modules/core.nix
     ../../modules/profiles/default.nix
+    ../../modules/features/gdm.nix
   ];
 
-  my.bundles.workstation.enable = true;
+  my.desktop.enable = true;
+  my.network.enable = true;
+  my.media.enable = true;
+  my.dev.enable = false;
+  my.dev.emacs.enable = false;
+  my.cli.enable = true;
 
   networking.hostName = "coerxion";
 
