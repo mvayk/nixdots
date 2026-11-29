@@ -5,10 +5,9 @@
     settings = {
       window-decoration = false;
       font-size = 14;
-      #theme = "noctalia";
       #custom-shader-animation = "always";
       #custom-shader = "${config.xdg.configHome}/ghostty/shaders/cursor_tail.glsl";
-      background-opacity = 1.0;
+      background-opacity = 0.8;
       #shell-integration-features = ["no-cursor"];
       shell-integration = ["zsh"];
       window-padding-x = 15;
@@ -23,7 +22,8 @@
       #cursor-style = "underline";
       shell-integration-features = ["no-cursor"];
       cursor-style = "block";
-      theme = "Oxocarbon";
+      #theme = "Oxocarbon";
+      theme = "noctalia";
     };
   };
 
