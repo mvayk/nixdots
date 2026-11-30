@@ -48,6 +48,9 @@ in {
       tag_animation_direction = 0;
       scroller_structs = 0;
 
+      repeat_rate = 40;
+      repeat_delay = 300;
+
       allow_tearing = 2;
 
       scroller_default_proportion = 1.0;

@@ -1,38 +1,43 @@
-config_version = 16
+config_version = 20
 
 [bar]
-order = [ "default", "center", "right", "bar-gruvvyyyy" ]
-
-    [bar.bar-gruvvyyyy]
-    concave_edge_corners = false
-    enabled = false
-    radius = 0
-
-    [bar.center]
-    center = [ "audio_visualizer", "media", "audio_visualizer" ]
-    enabled = false
-    end = []
-    margin_edge = 8
-    margin_ends = 1000
-    start = []
+order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.84999999999999998
-    border = "primary"
-    border_width = 1.0
-    center = [ "audio_visualizer", "media", "audio_visualizer" ]
+    background_opacity = 0.0
+    capsule = true
+    capsule_border = "primary"
+    capsule_border_width = 0.5
+    capsule_opacity = 0.69999998435378075
+    capsule_padding = 7.0
+    capsule_radius = 6
+    center = [ "stopwatch", "bar" ]
+    concave_edge_corners = false
     contact_shadow = true
-    end = [ "tray", "input_volume", "volume", "brightness", "battery", "widget", "notifications", "session" ]
-    margin_edge = 11
-    margin_ends = 600
-    radius = 80
-    start = [ "workspaces", "clock" ]
-    widget_spacing = 22
+    end = [
+        "taskbar",
+        "tray",
+        "input_volume",
+        "volume",
+        "brightness",
+        "battery",
+        "widget",
+        "notifications",
+        "clock",
+        "date",
+        "session"
+    ]
+    margin_ends = "0%"
+    radius = 0
+    shadow = false
+    start = [ "workspaces", "media" ]
 
         [bar.default.monitor.DP-2]
         border_width = 0.0
+        contact_shadow = false
         margin_edge = 0
         margin_ends = 0
+        panel_overlap = 0
         radius_top_left = 0
         radius_top_right = 0
 
@@ -57,23 +62,18 @@ order = [ "default", "center", "right", "bar-gruvvyyyy" ]
         radius = 0
         start = [ "workspaces", "control-center" ]
 
-    [bar.right]
-    center = []
-    enabled = false
-    end = [ "tray", "clipboard", "bluetooth", "network", "volume", "brightness", "notifications", "battery", "session" ]
-    margin_edge = 8
-    margin_ends = 1000
-    start = []
-    widget_spacing = 16
-
 [brightness]
 sync_all_monitors = true
 
 [calendar]
 enabled = true
 
-[control_center.calendar]
-show_week_numbers = true
+[control_center]
+sidebar = "none"
+sidebar_section = "none"
+
+    [control_center.calendar]
+    show_week_numbers = true
 
 [desktop_widgets]
 schema_version = 2
@@ -104,7 +104,7 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
         background = false
-        background_opacity = 0.0
+        background_opacity = 1.0
         bloom_intensity = 0.0
         fade_when_idle = true
         inner_diameter = 0.70000000000000007
@@ -175,15 +175,14 @@ widget_order = [
     type = "weather"
 
 [dock]
-background_opacity = 0.84999999999999998
-enabled = true
+background_opacity = 1.0
 icon_size = 31
 launcher_icon = "brand-snowflake"
 launcher_position = "start"
 layer = "overlay"
-margin_edge = 8
-pinned = [ "zen-beta", "vesktop", "helium", "steam" ]
+pinned = [ "vesktop", "steam", "com.github.th-ch.youtube-music" ]
 reserve_space = false
+shadow = false
 show_dots = true
 smart_auto_hide = true
 
@@ -197,7 +196,16 @@ auto_locate = true
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lockscreen-login-box@DP-3", "lockscreen-login-box@WL-1" ]
+widget_order = [
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@DP-3",
+    "lockscreen-login-box@WL-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-login-box@DP-4",
+    "lockscreen-login-box@DP-5"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -217,7 +225,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
         background_color = "surface_container"
-        background_opacity = 0.84999999999999998
+        background_opacity = 1.0
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -227,6 +235,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -245,7 +254,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
         background_color = "surface_container"
-        background_opacity = 0.84999999999999998
+        background_opacity = 1.0
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -255,6 +264,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -273,7 +283,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
         background_color = "surface_container"
-        background_opacity = 0.84999999999999998
+        background_opacity = 1.0
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -283,6 +293,123 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-4"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-4"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-4".settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-5"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-5"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-5".settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -301,7 +428,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
 
         [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
         background_color = "surface_container"
-        background_opacity = 0.88
+        background_opacity = 1.0
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -311,6 +438,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -332,7 +460,7 @@ position = "top_center"
     show_toast = false
 
 [osd]
-background_opacity = 0.84999999999999998
+background_opacity = 1.0
 border = false
 offset_y = 100
 position = "bottom_center"
@@ -364,20 +492,40 @@ video_directory = "/home/mvayk/Videos"
 save_path = "~/Documents/notes.json"
 
 [plugins]
-enabled = [ "ezequiel/mango_layouts", "noctalia/mpvpaper", "tausif/ncs-visualizer" ]
+enabled = [ "ezequiel/mango_layouts", "mvayk/mvstopwatch", "noctalia/timer", "noctalia/mpvpaper" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "/home/mvayk/projects/local-noctalia-plugins"
+    name = "local-plugins"
 
 [shell]
 avatar_path = "/home/mvayk/Pictures/G9rqK0MXQAEclQO.jpg"
 font_family = "JetBrainsMono Nerd Font Propo"
+panel_anchor_bar = "default"
 screen_time_enabled = true
 
     [shell.animation]
     speed = 0.80000001192092896
 
+    [shell.launcher]
+    layout = "simple"
+
     [shell.panel]
-    control_center_placement = "floating"
+    floating_offset = 0
+    open_near_click_control_center = true
     session_placement = "floating"
-    transparency_mode = "glass"
+    shadow = false
     wallpaper_placement = "floating"
 
     [shell.shadow]
@@ -385,45 +533,90 @@ screen_time_enabled = true
     direction = "center"
 
 [theme]
-builtin = "Rosé Pine"
-community_palette = "Macaron"
-source = "community"
-wallpaper_scheme = "m3-content"
+builtin = "Gruvbox"
+community_palette = "Breeze"
+mode = "light"
+pure_black_dark = true
+source = "wallpaper"
+wallpaper_scheme = "m3-monochrome"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "mango", "niri", "qt" ]
-    community_ids = [ "spicetify", "zen-browser", "discord", "neovim", "zed", "prismlauncher", "whitesur-icons" ]
+    community_ids = [
+        "spicetify",
+        "zen-browser",
+        "discord",
+        "neovim",
+        "zed",
+        "prismlauncher",
+        "zellij",
+        "whitesur-icons",
+        "lsd",
+        "starship"
+    ]
 
 [wallpaper]
 directory = "/home/mvayk/Pictures/wallpapers"
 transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
 
+    [wallpaper.automation]
+    recursive = true
+
     [wallpaper.default]
-    path = "/home/mvayk/Pictures/wallpapers/anime/c-494313.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
 
     [wallpaper.last]
-    path = "/home/mvayk/Pictures/wallpapers/anime/c-494313.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/mvayk/Pictures/wallpapers/anime/c-494313.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/mvayk/Pictures/wallpapers/anime/c-494313.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/mvayk/Pictures/wallpapers/anime/c-494313.jpg"
+    path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_______________________I_REMEMBER_YOU__HARDSTYLE___etoeygmPcic__webm.jpg"
+
+    [wallpaper.monitors.DP-4]
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
+
+    [wallpaper.monitors.DP-5]
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
+
+    [wallpaper.monitors.HDMI-A-2]
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
 
     [wallpaper.monitors.WL-1]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_Lyrith____________________rum28o5J5Vo__webm.jpg"
 
+[widget.bar]
+capsule = false
+color = "primary"
+font_weight = 800
+icon_color = "tertiary"
+show_idle_on_horizontal = false
+type = "noctalia/timer:bar"
+
 [widget.clock]
-format = " {:%H:%M:%S}"
+format = "{:%H:%M:%S}"
+show_glyph = false
+
+[widget.date]
+enabled = false
+show_glyph = false
 
 [widget.media]
 font_family = "JetBrainsMono NFM SemiBold"
 hide_when_no_media = true
 max_length = 398
 title_scroll = "always"
+
+[widget.stopwatch]
+icon_color = "tertiary"
+type = "mvayk/mvstopwatch:stopwatch"
 
 [widget.tray]
 drawer = true
@@ -435,5 +628,5 @@ type = "ashur-d/wallpaper-widget:widget"
 focused_output_only = true
 hide_when_empty = true
 labels_only_when_occupied = true
-show_icons = false
+occupied_color = "tertiary"
 style = "minimal"
