@@ -31,6 +31,12 @@
       fixedsys-excelsior
       nerd-fonts.intone-mono
       nerd-fonts.martian-mono
+      nerd-fonts."m+"
+      nerd-fonts.atkynson-mono
+      nerd-fonts.tinos
+      nerd-fonts.open-dyslexic
+      maple-mono.NF
+      annotation-mono
     ];
   };
 }

@@ -84,10 +84,11 @@
     # if [[ -z "$TMUX" ]]; then
     #   tmux attach 2>/dev/null || tmux new-session
     # fi
+
+    # if [[ -n "$TMUX" ]]; then
+    #   export TERM="tmux-256color"
+    # fi
     initContent = ''
-      if [[ -n "$TMUX" ]]; then
-        export TERM="tmux-256color"
-      fi
 
       export PATH="$HOME/.local/bin:$PATH"
       export PATH=$PATH:/home/mvayk/.spicetify

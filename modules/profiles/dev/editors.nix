@@ -22,7 +22,7 @@ in {
     })
 
     (lib.mkIf cfg.editors.gui.enable {
-      environment.systemPackages = with pkgs; [neovide zed-editor vscodium mousepad jetbrains.idea];
+      environment.systemPackages = with pkgs; [neovide mousepad jetbrains.idea];
     })
 
     (lib.mkIf cfg.emacs.enable {

@@ -57,6 +57,10 @@ in {
       gnupg
       socat
       openssh
+      nix-search
+      hyperfine
+      delta
+      just
     ];
   };
 }

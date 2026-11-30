@@ -10,7 +10,12 @@
       #copy-on-select = "clipboard";
       clipboard-write = "allow";
       shell-integration-features = ["ssh-env,ssh-terminfo"];
-      #theme = "Builtin Pastel Dark";
+      theme = "Dream Onward";
+      #font-family = "Maple Mono NF";
+      font-family = "Annotation Mono";
+      #font-style = "Medium";
+      #adjust-cell-height = "+20%";
+      cursor-style = "block";
     };
   };
 }
