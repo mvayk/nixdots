@@ -5,7 +5,7 @@
   ...
 }: let
   zjstatusPane = ''
-    pane size=1 borderless=true {
+    pane size=1 borderless=false {
         plugin location="file:${zjstatus.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/zjstatus.wasm" {
 
             format_space "#[bg=default,fg=8]"
@@ -133,6 +133,14 @@ in {
     #attachExistingSession = true;
 
     extraConfig = ''
+      pane_frames false
+      pane_frame_style "full"
+      load_plugins {
+          "https://github.com/dj95/zjstatus/releases/latest/download/zjframes.wasm" {
+            pane_frame_style "full"
+            hide_frame_for_single_pane "true"
+          }
+      }
       pane_frame_style "full"
 
       ui {
@@ -143,6 +151,18 @@ in {
 
 
       keybinds preset="unlock-first" unlock="Ctrl e" {
+          shared_except "locked" {
+              unbind "Alt n"
+              bind "Alt n" { GoToNextTab; }
+          }
+          locked {
+              bind "Alt n" { GoToNextTab; }
+          }
+          shared {
+              bind "Alt p" { GoToPreviousTab; }
+              bind "Alt x" { CloseFocus; }
+              bind "Alt s" { NewPane; }
+          }
       }
 
     '';
