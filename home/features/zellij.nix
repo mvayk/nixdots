@@ -141,21 +141,26 @@ in {
           }
       }
 
-      keybinds {
-          unbind "Ctrl b"
 
-          shared_except "tmux" "locked" {
-              bind "Ctrl e" { SwitchToMode "Tmux"; }
-          }
-
-          tmux {
-              bind "Ctrl e" { Write 5; SwitchToMode "Normal"; }
-              bind "|" { NewPane "Right"; SwitchToMode "Normal"; }
-              bind "-" { NewPane "Down"; SwitchToMode "Normal"; }
-          }
+      keybinds preset="unlock-first" unlock="Ctrl e" {
       }
+
     '';
   };
+
+  # keybinds {
+  #     unbind "Ctrl b"
+  #
+  #     shared_except "tmux" "locked" {
+  #         bind "Ctrl e" { SwitchToMode "Tmux"; }
+  #     }
+  #
+  #     tmux {
+  #         bind "Ctrl e" { Write 5; SwitchToMode "Normal"; }
+  #         bind "|" { NewPane "Right"; SwitchToMode "Normal"; }
+  #         bind "-" { NewPane "Down"; SwitchToMode "Normal"; }
+  #     }
+  # }
 
   xdg.configFile."zellij/layouts/default.kdl".text = ''
     layout {
