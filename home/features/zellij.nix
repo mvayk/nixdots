@@ -5,7 +5,7 @@
   ...
 }: let
   zjstatusPane = ''
-    pane size=1 borderless=false {
+    pane size=1 borderless=true {
         plugin location="file:${zjstatus.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/zjstatus.wasm" {
 
             format_space "#[bg=default,fg=8]"
@@ -129,7 +129,7 @@ in {
       theme = "noctalia";
     };
 
-    enableZshIntegration = false;
+    enableZshIntegration = true;
     #attachExistingSession = true;
 
     extraConfig = ''
@@ -142,13 +142,6 @@ in {
           }
       }
       pane_frame_style "full"
-
-      ui {
-          pane_frames {
-              hide_session_name true
-          }
-      }
-
 
       keybinds preset="unlock-first" unlock="Ctrl e" {
           shared_except "locked" {
