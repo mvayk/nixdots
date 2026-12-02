@@ -47,9 +47,9 @@
       # gap_outer_vertical = 0;
 
       border_px = 1;
-      focus_color = "0xFFFFFFFF";
-      border_color = "0x000000FF";
-      root_color = "0x00000000";
+      # focus_color = "0xFFFFFFFF";
+      # border_color = "0x000000FF";
+      # root_color = "0x00000000";
 
       border_radius = 0;
 

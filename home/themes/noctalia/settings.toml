@@ -8,9 +8,10 @@ order = [ "default" ]
     capsule = true
     capsule_border = "primary"
     capsule_border_width = 0.5
-    capsule_opacity = 0.69999998435378075
+    capsule_fill = "surface"
     capsule_padding = 7.0
-    capsule_radius = 6
+    capsule_radius = 8
+    capsule_thickness = 0.79999998584389687
     center = [ "stopwatch", "bar" ]
     concave_edge_corners = false
     contact_shadow = true
@@ -535,7 +536,7 @@ screen_time_enabled = true
 [theme]
 builtin = "Gruvbox"
 community_palette = "Breeze"
-mode = "light"
+mode = "dark"
 pure_black_dark = true
 source = "wallpaper"
 wallpaper_scheme = "m3-monochrome"
@@ -563,10 +564,10 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     recursive = true
 
     [wallpaper.default]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-lm7qdl.jpg"
 
     [wallpaper.last]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-lm7qdl.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
@@ -578,16 +579,16 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_______________________I_REMEMBER_YOU__HARDSTYLE___etoeygmPcic__webm.jpg"
 
     [wallpaper.monitors.DP-4]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-lm7qdl.jpg"
 
     [wallpaper.monitors.DP-5]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-lm7qdl.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5wwvp8.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-lm7qdl.jpg"
 
     [wallpaper.monitors.WL-1]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_Lyrith____________________rum28o5J5Vo__webm.jpg"

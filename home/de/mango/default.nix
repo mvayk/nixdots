@@ -49,7 +49,7 @@ in {
       scroller_structs = 0;
 
       repeat_rate = 40;
-      repeat_delay = 300;
+      repeat_delay = 250;
 
       allow_tearing = 2;
 
