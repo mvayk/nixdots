@@ -19,6 +19,10 @@
   my.cli.enable = true;
 
   networking.hostName = "coerxion";
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
+  };
 
   boot.initrd.availableKernelModules = ["i915"];
 
