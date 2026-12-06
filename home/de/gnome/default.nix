@@ -1,3 +1,6 @@
 {theme, ...}: {
-  imports = [./${theme}.nix ../../features/ghostty.nix];
+  imports = [
+    ./${theme}.nix
+    ../../wayland.nix
+  ];
 }

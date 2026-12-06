@@ -1,139 +1,159 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  lib,
+  inputs,
+  mkSub,
+  ...
+}: let
+  # macOS 26 "Liquid Glass" assets from xnoviiq/MacOS-26-Gnome:
+  # MacTahoe-Dark-alt GTK theme, WhiteSur-Dark shell theme, MacOS-Like-Dark
+  # icons, SF Pro fonts, the Liquid Glass GTK stylesheets and the custom
+  # desktop widgets extension.
+  macos26 = pkgs.callPackage ../../../modules/nixpkgs/macos-26-gnome/package.nix {};
+
+  # Provides MacTahoe-blue-light (inherited by MacOS-Like-Dark) and the
+  # MacTahoe-dark cursor theme.
+  mactahoe-icon-theme = pkgs.callPackage ../../../modules/nixpkgs/mactahoe-icon-theme/package.nix {};
+
+  # Older MacTahoe build kept for its light and blue/purple accent variants.
+  # The Liquid Glass theme above remains the active one.
+  mactahoe-gtk-theme = pkgs.callPackage ../../../modules/nixpkgs/mactahoe-gtk-theme/package.nix {};
+
+  # GNOME Shell extensions used by the MacOS-26-Gnome setup.
+  extensions = with pkgs.gnomeExtensions; [
+    blur-my-shell
+    dash2dock-lite
+    spotlight
+    just-perfection
+    appindicator
+    global-menu
+    global-menu-for-gnome
+    rounded-window-corners
+    compiz-alike-magic-lamp-effect
+    disable-unredirect
+    user-themes
+  ];
+
+  # Extension settings generated from MacOS-26-Gnome's dconf dump. Kept in a
+  # separate data file so this module stays readable.
+  macos26Dconf = import ../../../modules/nixpkgs/macos-26-gnome/dconf.nix;
+in {
+  imports = [../../features/ghostty.nix];
+
+  programs.ghostty = {
+    settings = {
+      background-opacity = 0.9;
+      shell-integration = ["zsh"];
+      font-family = "Annotation Mono";
+      cursor-style = "block";
+      shell-integration-features = ["no-cursor"];
+      theme = "Oxocarbon";
+    };
+  };
+
+  xdg.configFile."ghostty/shaders/cursor_tail.glsl".source = ../../features/ghostty/cursor_tail.glsl;
+
   gtk = {
     enable = true;
+    gtk4.theme = null;
     theme = {
-      # name = "adw-gtk3-dark";
-      # package = pkgs.adw-gtk3;
-      name = "WhiteSur-dark";
-      package = pkgs.whitesur-gtk-theme;
+      name = "MacTahoe-Dark-alt";
+      package = macos26;
     };
     iconTheme = {
-      name = "WhiteSur-dark";
-      package = pkgs.whitesur-icon-theme;
-    };
-    cursorTheme = {
-      name = "Bibata-Modern-Classic";
-      package = pkgs.bibata-cursors;
-      size = 24;
+      name = "MacOS-Like-Dark";
+      package = macos26;
     };
     gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
   };
+
+  # macOS Tahoe pointer cursor.
   home.pointerCursor = {
-    name = "Bibata-Modern-Classic";
-    package = pkgs.bibata-cursors;
+    enable = true;
+    name = "MacTahoe-dark";
+    package = mactahoe-icon-theme;
     size = 24;
     gtk.enable = true;
     x11.enable = true;
   };
 
-  home.file.".local/share/themes/WhiteSur-Dark".source = "${pkgs.whitesur-gtk-theme}/share/themes/WhiteSur-Dark";
+  # The User Themes extension reads shell themes from the user theme
+  # directory, so both themes are linked there explicitly.
+  home.file.".local/share/themes/MacTahoe-Dark-alt".source = "${macos26}/share/themes/MacTahoe-Dark-alt";
+  home.file.".local/share/themes/WhiteSur-Dark".source = "${macos26}/share/themes/WhiteSur-Dark";
 
-  home.file.".local/share/themes/Marble-gray-dark".source = "${pkgs.marble-shell-theme}/share/themes/Marble-gray-dark";
+  # Liquid Glass GTK-4.0 (libadwaita) user stylesheet.
+  home.file.".config/gtk-4.0/gtk.css".source = "${macos26}/share/macos-26-gnome/gtk-4.0/gtk.css";
+  home.file.".config/gtk-4.0/gtk-dark.css".source = "${macos26}/share/macos-26-gnome/gtk-4.0/gtk-dark.css";
+  home.file.".config/gtk-4.0/gtk-Dark.css".source = "${macos26}/share/macos-26-gnome/gtk-4.0/gtk-Dark.css";
+  home.file.".config/gtk-4.0/gtk-Light.css".source = "${macos26}/share/macos-26-gnome/gtk-4.0/gtk-Light.css";
+  home.file.".config/gtk-4.0/assets".source = "${macos26}/share/macos-26-gnome/gtk-4.0/assets";
+  home.file.".config/gtk-4.0/windows-assets".source = "${macos26}/share/macos-26-gnome/gtk-4.0/windows-assets";
 
-  home.packages = with pkgs; [
-    gnome-tweaks
-    gnome-calendar
-    gnome-weather
-    gnomeExtensions.blur-my-shell
-    gnomeExtensions.dash-to-dock
-    gnomeExtensions.just-perfection
-    gnomeExtensions.rounded-window-corners-reborn
-    marble-shell-theme
-    gnomeExtensions.user-themes
-    gnomeExtensions.multi-monitor-bar
-  ];
+  home.packages = with pkgs;
+    [
+      gnome-tweaks
+      gnome-calendar
+      gnome-weather
+    ]
+    ++ extensions
+    ++ [
+      macos26
+      mactahoe-icon-theme
+      mactahoe-gtk-theme
+    ];
+
+  # Let Qt applications follow the GTK theme.
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk3";
+  };
+
   home.sessionVariables = {};
 
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
-      accent-color = "slate";
-      font-name = "JetBrainsMono Nerd Font 10";
-      monospace-font-name = "JetBrainsMono Nerd Font Mono 10";
-      document-font-name = "JetBrainsMono Nerd Font 10";
-      gtk-theme = "WhiteSur-dark";
-      icon-theme = "WhiteSur-dark";
-      cursor-theme = "Bibata-Modern-Classic";
-      cursor-size = 24;
+  dconf.settings =
+    macos26Dconf
+    // {
+      "org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        accent-color = "pink";
+        font-name = "SF Pro Display 11";
+        document-font-name = "SF Pro Display 11";
+        monospace-font-name = "JetBrainsMono Nerd Font Mono 10";
+        gtk-theme = "MacTahoe-Dark-alt";
+        icon-theme = "MacOS-Like-Dark";
+        cursor-theme = "MacTahoe-dark";
+        cursor-size = 24;
+        enable-animations = true;
+      };
+      "org/gnome/desktop/wm/preferences" = {
+        # macOS-style: traffic lights on the left.
+        button-layout = "close,minimize,maximize:";
+        num-workspaces = 4;
+        focus-mode = "sloppy";
+        auto-raise = false;
+        titlebar-font = "SF Pro Display Bold 11";
+      };
+      "org/gnome/shell" = {
+        disable-user-extensions = false;
+        disable-extension-version-validation = true;
+        enabled-extensions =
+          map (extension: extension.extensionUuid) extensions
+          ++ ["liquidglass-widgets@local"];
+        disabled-extensions = [
+          "dash-to-dock@micxgx.gmail.com"
+          "ubuntu-dock@ubuntu.com"
+          "tiling-assistant@ubuntu.com"
+          "cupertino-dock-lite@rinzler69-wastaken.github.com"
+          "macos-dock@vinnytherobot.github.io"
+          "rounded-window-corners@fxgn"
+          "org.waywallen.gnome@waywallen.io"
+          "fildemGMenu@gonza.com"
+          "logomenu@aryan_k"
+          "ding@rastersoft.com"
+          "liquid-glass@thinkingcoding1231.gmail.com"
+        ];
+      };
     };
-    "org/gnome/desktop/wm/preferences" = {
-      button-layout = "appmenu:minimize,maximize,close";
-      num-workspaces = 4;
-      focus-mode = "sloppy";
-      auto-raise = false;
-      titlebar-font = "JetBrainsMono Nerd Font Bold 10";
-    };
-    "org/gnome/shell" = {
-      disable-user-extensions = false;
-      enabled-extensions = with pkgs.gnomeExtensions; [
-        blur-my-shell.extensionUuid
-        dash-to-dock.extensionUuid
-        just-perfection.extensionUuid
-        rounded-window-corners-reborn.extensionUuid
-        user-themes.extensionUuid
-        multi-monitor-bar.extensionUuid
-      ];
-    };
-    "org/gnome/shell/extensions/user-theme" = {
-      name = "Marble-gray-dark";
-    };
-
-    "org/gnome/shell/extensions/blur-my-shell/panel" = {
-      blur = true;
-      static-blur = false;
-      override-background = true;
-      style-panel = 0;
-    };
-    "org/gnome/shell/extensions/blur-my-shell/dash-to-dock" = {
-      blur = true;
-      static-blur = true;
-      override-background = false;
-      sigma = 20;
-      brightness = 0.7;
-    };
-    "org/gnome/shell/extensions/blur-my-shell/overview" = {
-      blur = true;
-      style-components = 3;
-      sigma = 30;
-      brightness = 0.65;
-    };
-    "org/gnome/shell/extensions/blur-my-shell/menus" = {
-      blur = true;
-      static-blur = true;
-      override-background = true;
-      sigma = 30;
-      brightness = 0.6;
-    };
-    "org/gnome/shell/extensions/dash-to-dock" = {
-      dock-position = "BOTTOM";
-      dock-fixed = false;
-      intellihide = true;
-      intellihide-mode = "FOCUS_APPLICATION_WINDOWS";
-      autohide = true;
-      extend-height = false;
-      transparency-mode = "FIXED";
-      custom-background-color = true;
-      background-color = "#2a2a2e";
-      background-opacity = 0.45;
-      dash-max-icon-size = 48;
-      show-trash = false;
-      show-mounts = false;
-      running-indicator-style = "DOTS";
-      custom-theme-shrink = true;
-      disable-overview-on-startup = true;
-    };
-    "org/gnome/shell/extensions/just-perfection" = {
-      animation = 1;
-      panel-size = 32;
-      dash = true;
-      panel-in-overview = true;
-      panel-button-padding-size = 6;
-      window-demands-attention-focus = true;
-      window-maximized-titlebar = false;
-    };
-    "org/gnome/shell/extensions/rounded-window-corners-reborn" = {
-      global-rounded-corner-settings = "{'padding': <{'left': uint32 1, 'right': 1, 'top': 1, 'bottom': 1}>, 'keepRoundedCorners': <{'maximized': false, 'fullscreen': false}>, 'borderRadius': <uint32 15>, 'smoothing': <0.0>, 'borderColor': <(0.5, 0.5, 0.5, 1.0)>, 'enabled': <true>}";
-      settings-version = 9;
-    };
-  };
 }
