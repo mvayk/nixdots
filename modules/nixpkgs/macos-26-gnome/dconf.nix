@@ -42,7 +42,7 @@ in {
     "pipeline-auto-mode" = raw "b" "false";
     "pipeline-dark" = raw "s" "'pipeline_default'";
     "pipeline-light" = raw "s" "'pipeline_default_light'";
-    "static-blur" = raw "b" "false";
+    "static-blur" = raw "b" "true"; # defaut : false
     "unblur-when-fullscreen" = raw "b" "false";
   };
   "org/gnome/shell/extensions/blur-my-shell/coverflow-alt-tab" = {
@@ -54,7 +54,7 @@ in {
     "pipeline" = raw "s" "'pipeline_liquid_glass'";
     "pipeline-dark" = raw "s" "'pipeline_default'";
     "pipeline-light" = raw "s" "'pipeline_default_light'";
-    "static-blur" = raw "b" "false";
+    "static-blur" = raw "b" "true";
     "style-dash-to-dock" = raw "i" "3";
     "unblur-in-overview" = raw "b" "false";
   };
@@ -67,7 +67,7 @@ in {
     "workspace-corner-radius" = raw "i" "50";
   };
   "org/gnome/shell/extensions/blur-my-shell/panel" = {
-    "blur" = raw "b" "true";
+    "blur" = raw "b" "false";
     "corner-radius" = raw "i" "0";
     "force-light-text" = raw "b" "false";
     "match-theme-in-overview" = raw "b" "false";
@@ -77,7 +77,7 @@ in {
     "pipeline-dark" = raw "s" "'pipeline_default'";
     "pipeline-light" = raw "s" "'pipeline_default_light'";
     "rounded-corners" = raw "i" "1";
-    "static-blur" = raw "b" "false";
+    "static-blur" = raw "b" "true";
     "unblur-in-overview" = raw "b" "false";
   };
   "org/gnome/shell/extensions/blur-my-shell/popup" = {
@@ -100,8 +100,8 @@ in {
     "animation-spread" = raw "d" "0.40000000000000002";
     "apps-icon" = raw "b" "true";
     "apps-icon-front" = raw "b" "true";
-    "autohide-dash" = raw "b" "false";
-    "autohide-dodge" = raw "b" "false";
+    "autohide-dash" = raw "b" "true";
+    "autohide-dodge" = raw "b" "true";
     "autohide-speed" = raw "d" "0.5";
     "blur-background" = raw "b" "true";
     "border-color" = raw "(dddd)" "(1.0, 1.0, 1.0, 0.37666666507720947)";
