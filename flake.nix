@@ -87,7 +87,7 @@
     matrix = {
       coerxion = {
         xfce = ["default"];
-        gnome = ["default"];
+        gnome = ["coolio"];
         kde = ["default"];
         niri = ["dank"];
         hyprland = ["noctalia"];

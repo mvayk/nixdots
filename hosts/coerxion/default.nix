@@ -27,6 +27,7 @@
   boot.initrd.availableKernelModules = ["i915"];
 
   services = {
+    hardware.openrgb.enable = true;
     logrotate.checkConfig = false;
     xserver.videoDrivers = [
       "modesetting"
@@ -70,4 +71,8 @@
       };
     };
   };
+
+  environment.systemPackages = with pkgs; [
+    openrgb-with-all-plugins
+  ];
 }
