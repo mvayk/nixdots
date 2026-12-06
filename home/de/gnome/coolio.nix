@@ -1,5 +1,4 @@
 {pkgs, ...}: {
-  imports = [./default.nix];
   gtk = {
     enable = true;
     theme = {
