@@ -81,6 +81,7 @@ in {
     "unblur-in-overview" = raw "b" "false";
   };
   "org/gnome/shell/extensions/blur-my-shell/popup" = {
+    "static-blur" = raw "b" "true";
     "pipeline" = raw "s" "'pipeline_liquid_glass'";
     "screenshot-corner-radius" = raw "i" "36";
   };
