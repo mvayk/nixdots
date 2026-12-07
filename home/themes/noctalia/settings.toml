@@ -4,6 +4,7 @@ config_version = 20
 order = [ "default" ]
 
     [bar.default]
+    auto_hide_reserve_space = true
     background_opacity = 0.0
     capsule = true
     capsule_border = "primary"
@@ -181,7 +182,7 @@ widget_order = [
     type = "weather"
 
 [dock]
-auto_hide_reveal_delay_ms = 300
+auto_hide_reveal_delay_ms = 50
 background_opacity = 0.39999999105930328
 border_width = 1.0
 concave_edge_corners = false
@@ -191,12 +192,36 @@ launcher_icon = "snowflake"
 launcher_position = "start"
 magnification_scale = 2.0
 margin_edge = 22
-pinned = [ "vesktop", "steam", "com.github.th-ch.youtube-music" ]
+pinned = [
+    "vesktop",
+    "steam",
+    "com.github.th-ch.youtube-music",
+    "firefox",
+    "org.prismlauncher.PrismLauncher",
+    "org.keepassxc.KeePassXC",
+    "startcenter",
+    "ai.storyteller.artcraft-launcher",
+    "com.obsproject.Studio",
+    "curseforge",
+    "imhex",
+    "org.vinegarhq.Sober",
+    "Trilium",
+    "io.github.billsecond.mailcraft",
+    "com.hex_rays.IDA.free._9_5",
+    "org.kde.filelight",
+    "org.kde.discover",
+    "io.github.Qalculate.qalculate-qt",
+    "org.kde.dolphin",
+    "com.mitchellh.ghostty"
+]
 radius = 4
 reserve_space = false
 shadow = false
 show_dots = true
 smart_auto_hide = true
+
+    [dock.monitor.HDMI-A-2]
+    enabled = false
 
 [keybinds]
 down = [ "Down", "Ctrl+j" ]
