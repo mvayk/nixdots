@@ -4,7 +4,7 @@ config_version = 20
 order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.39999999105930328
+    background_opacity = 0.0
     capsule = true
     capsule_border = "primary"
     capsule_border_width = 0.5
@@ -13,7 +13,7 @@ order = [ "default" ]
     capsule_padding = 8.0
     capsule_radius = 4
     capsule_thickness = 0.83999998494982719
-    center = [ "stopwatch" ]
+    center = [ "bar", "audio_visualizer", "stopwatch" ]
     concave_edge_corners = false
     contact_shadow = true
     end = [
@@ -73,8 +73,10 @@ sync_all_monitors = true
 enabled = true
 
 [control_center]
+show_shortcut_labels = false
 sidebar = "none"
 sidebar_section = "none"
+width = 810
 
     [control_center.calendar]
     show_week_numbers = true
@@ -179,12 +181,18 @@ widget_order = [
     type = "weather"
 
 [dock]
-background_opacity = 1.0
-icon_size = 31
-launcher_icon = "brand-snowflake"
+auto_hide_reveal_delay_ms = 300
+background_opacity = 0.39999999105930328
+border_width = 1.0
+concave_edge_corners = false
+enabled = true
+icon_size = 40
+launcher_icon = "snowflake"
 launcher_position = "start"
-layer = "overlay"
+magnification_scale = 2.0
+margin_edge = 22
 pinned = [ "vesktop", "steam", "com.github.th-ch.youtube-music" ]
+radius = 4
 reserve_space = false
 shadow = false
 show_dots = true
@@ -449,10 +457,10 @@ widget_order = [
         show_weather = true
 
 [notification]
+background_opacity = 0.79999998211860657
 filter_order = [ "filter" ]
 layer = "overlay"
 offset_x = 25
-position = "top_center"
 
     [notification.filter.filter]
     allow_permanent = true
@@ -464,14 +472,10 @@ position = "top_center"
     show_toast = false
 
 [osd]
-background_opacity = 1.0
-border = false
+background_opacity = 0.79999998211860657
 offset_y = 100
 position = "bottom_center"
 position_vertical = "center_right"
-
-    [osd.kinds]
-    media = false
 
 [plugin_settings."ashur-d/wallpaper-widget"]
 notify_on_change = false
@@ -515,14 +519,18 @@ enabled = [ "ezequiel/mango_layouts", "mvayk/mvstopwatch", "noctalia/timer", "no
 
 [shell]
 avatar_path = "/home/mvayk/Pictures/G9rqK0MXQAEclQO.jpg"
+corner_radius_scale = 0.40000000596046448
 font_family = "JetBrainsMono NFP"
-panel_anchor_bar = "default"
+polkit_agent = true
 screen_time_enabled = true
 
     [shell.animation]
-    speed = 0.80000001192092896
+    speed = 1.1000000163912773
 
     [shell.launcher]
+    categories = false
+    compact = true
+    fetch_exchange_rates = false
     layout = "simple"
 
     [shell.panel]
@@ -542,7 +550,7 @@ builtin = "Gruvbox"
 community_palette = "Paradise"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "muted"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "mango", "niri", "qt" ]
@@ -568,10 +576,10 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     recursive = true
 
     [wallpaper.default]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-yxz87k.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
 
     [wallpaper.last]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-yxz87k.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
@@ -583,22 +591,29 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_______________________I_REMEMBER_YOU__HARDSTYLE___etoeygmPcic__webm.jpg"
 
     [wallpaper.monitors.DP-4]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-yxz87k.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
 
     [wallpaper.monitors.DP-5]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-yxz87k.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-yxz87k.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
 
     [wallpaper.monitors.WL-1]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_Lyrith____________________rum28o5J5Vo__webm.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-9mzjwk.jpg"
+
+[widget.audio_visualizer]
+color_2 = "on_primary"
+
+[widget.bar]
+icon_color = "tertiary"
+type = "noctalia/timer:bar"
 
 [widget.clock]
 format = "{:%H:%M:%S}"
