@@ -4,11 +4,11 @@
   fetchurl,
 }: let
   pname = "artcraft-launcher";
-  version = "0.19.2";
+  version = "0.20.7";
 
   src = fetchurl {
     url = "https://github.com/storytold/craft-launcher/releases/download/v${version}/artcraft-launcher-${version}-linux-x86_64.AppImage";
-    hash = "sha256-AhgImRbWC00oiCXRVC8Tyyyl+2kUGPQQIgH0OoTRvns=";
+    hash = "sha256-AaRAeB1YaljFViTn6LFTbRPdxDOfHeuzltdrr3ynnEI=";
   };
 
   contents = appimageTools.extract {inherit pname version src;};

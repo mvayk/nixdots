@@ -62,7 +62,9 @@
       D=$(mktemp -d /tmp/pwndbg.XXXXXX)
       trap 'rm -rf "$D"' EXIT
 
-      printf 'exec %s -q -x %q -p %q\n' "$GDB" "$D/init.gdb" "$PID" > "$D/gdb.sh"
+      printf '%s\n' \
+        "$GDB -q -x $(printf %q "$D/init.gdb") -p $(printf %q "$PID")" \
+        "touch $(printf %q "$D/done")" > "$D/gdb.sh"
       chmod +x "$D/gdb.sh"
 
       cat > "$D/init.gdb" <<EOF
@@ -80,39 +82,50 @@
       context
       EOF
 
-      cat > "$D/layout.kdl" <<EOF
-      layout {
-          new_tab_template {
-              pane
-      ${zjstatusPane}
-          }
-
-          tab name="pwn" focus=true {
-              pane split_direction="vertical" {
-                  pane name="gdb" size="45%" focus=true command="$D/gdb.sh"
-                  pane split_direction="horizontal" {
-                      pane name="disasm" size="40%" command="sh" {
-                          args "-c" "tty > $D/disasm; exec sleep infinity"
+      cat > "$D/tab.kdl" <<EOF
+      tab name="pwn" focus=true {
+          pane split_direction="vertical" {
+              pane name="gdb" size="45%" focus=true command="$D/gdb.sh"
+              pane split_direction="horizontal" {
+                  pane name="disasm" size="40%" command="sh" {
+                      args "-c" "tty > $D/disasm; exec sleep infinity"
+                  }
+                  pane split_direction="vertical" size="45%" {
+                      pane name="regs" command="sh" {
+                          args "-c" "tty > $D/regs; exec sleep infinity"
                       }
-                      pane split_direction="vertical" size="45%" {
-                          pane name="regs" command="sh" {
-                              args "-c" "tty > $D/regs; exec sleep infinity"
-                          }
-                          pane name="stack" command="sh" {
-                              args "-c" "tty > $D/stack; exec sleep infinity"
-                          }
-                      }
-                      pane name="backtrace" size="15%" command="sh" {
-                          args "-c" "tty > $D/backtrace; exec sleep infinity"
+                      pane name="stack" command="sh" {
+                          args "-c" "tty > $D/stack; exec sleep infinity"
                       }
                   }
+                  pane name="backtrace" size="15%" command="sh" {
+                      args "-c" "tty > $D/backtrace; exec sleep infinity"
+                  }
               }
-      ${zjstatusPane}
           }
+      ${zjstatusPane}
       }
       EOF
 
-      zellij --session "pwn-$$" --new-session-with-layout "$D/layout.kdl"
+      if [[ -n "''${ZELLIJ:-}" ]]; then
+        # already inside zellij: open as a new tab in the current session
+        { echo "layout {"; cat "$D/tab.kdl"; echo "}"; } > "$D/layout.kdl"
+        zellij action new-tab --layout "$D/layout.kdl"
+        # keep $D alive until gdb exits (trap cleans up afterwards)
+        until [[ -e "$D/done" ]]; do sleep 0.5; done
+      else
+        {
+          echo "layout {"
+          echo "    new_tab_template {"
+          echo "        pane"
+          echo '${zjstatusPane}'
+          echo "    }"
+          echo
+          cat "$D/tab.kdl"
+          echo "}"
+        } > "$D/layout.kdl"
+        zellij --session "pwn-$$" --new-session-with-layout "$D/layout.kdl"
+      fi
     '';
   };
 in {
@@ -129,7 +142,7 @@ in {
       theme = "noctalia";
     };
 
-    enableZshIntegration = true;
+    enableZshIntegration = false;
     #attachExistingSession = true;
 
     extraConfig = ''

@@ -37,10 +37,10 @@
       animation_duration_close = 250;
       animation_duration_focus = 150;
 
-      gap_inner_horizontal = 3;
-      gap_inner_vertical = 3;
-      gap_outer_horizontal = 7;
-      gap_outer_vertical = 7;
+      gap_inner_horizontal = 0;
+      gap_inner_vertical = 0;
+      gap_outer_horizontal = 8;
+      gap_outer_vertical = 8;
       # gap_inner_horizontal = 0;
       # gap_inner_vertical = 0;
       # gap_outer_horizontal = 0;
@@ -65,10 +65,10 @@
       group_bar_decorate_corner_radius = 0;
       group_bar_decorate_font_desc = "JetBrainsMono Bold 8";
 
-      blur = 0;
+      blur = 1;
       blur_layer = 1;
       blur_optimized = 0;
-      blur_params_radius = 2;
+      blur_params_radius = 5;
       blur_params_num_passes = 1;
       blur_params_noise = 0.02;
       blur_params_brightness = 1;
