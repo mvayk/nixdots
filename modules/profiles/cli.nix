@@ -49,11 +49,12 @@ in {
       man-pages
       man-pages-posix
       termdown
-      zip
-      unzip
-      unar
-      p7zip
-      rar
+      # zip
+      # unzip
+      # unar
+      # p7zip
+      # rar
+      ouch-rar # should replace commented above
       gnupg
       socat
       openssh
@@ -61,6 +62,7 @@ in {
       hyperfine
       delta
       just
+      git-lfs
     ];
   };
 }
