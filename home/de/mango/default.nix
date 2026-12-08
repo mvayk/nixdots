@@ -16,8 +16,8 @@
     tags;
 in {
   imports = [
-    ./${theme}.nix
     ../../wayland.nix
+    ./${theme}.nix
     inputs.mango.hmModules.mango
   ];
 

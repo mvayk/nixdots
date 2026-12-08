@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   imports = [../../features/ghostty.nix];
 
   programs.ghostty = {
@@ -8,8 +12,8 @@
       #custom-shader-animation = "always";
       #custom-shader = "${config.xdg.configHome}/ghostty/shaders/cursor_tail.glsl";
       background-opacity = 1.0;
-      #shell-integration-features = ["no-cursor"];
-      shell-integration = ["zsh"];
+      cursor-style = "block";
+      shell-integration-features = lib.mkForce ["ssh-env,ssh-terminfo,no-cursor"];
       window-padding-x = 15;
       #window-padding-y = 15;
 
@@ -20,12 +24,10 @@
       #font-style = "Medium";
       adjust-cell-height = "+20%";
       #cursor-style = "underline";
-      shell-integration-features = ["no-cursor"];
-      cursor-style = "block";
       #theme = "Oxocarbon";
-      theme = "noctalia";
+      theme = lib.mkForce "noctalia";
     };
   };
 
-  xdg.configFile."ghostty/shaders/cursor_tail.glsl".source = ../../features/ghostty/cursor_tail.glsl;
+  # xdg.configFile."ghostty/shaders/cursor_tail.glsl".source = ../../features/ghostty/cursor_tail.glsl;
 }

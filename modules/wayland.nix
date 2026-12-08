@@ -12,5 +12,6 @@
     kdotool
     wlr-randr
     wl-mirror
+    ghostty
   ];
 }
