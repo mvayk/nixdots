@@ -146,25 +146,35 @@ in {
     #attachExistingSession = true;
 
     extraConfig = ''
-      pane_frames false
-      pane_frame_style "full"
-      load_plugins {
-          "https://github.com/dj95/zjstatus/releases/latest/download/zjframes.wasm" {
+            pane_frames false
             pane_frame_style "full"
-            hide_frame_for_single_pane "true"
-          }
-      }
-      pane_frame_style "full"
+            load_plugins {
+                "https://github.com/dj95/zjstatus/releases/latest/download/zjframes.wasm" {
+                  pane_frame_style "full"
+                  hide_frame_for_single_pane "true"
+                }
+            }
+            pane_frame_style "full"
 
-      keybinds preset="unlock-first" unlock="Ctrl e" {
-          shared_except "locked" {
-              unbind "Alt n"
-              bind "Alt n" { GoToNextTab; }
+      keybinds preset="default" {
+          normal {
+              unbind "Ctrl p" "Ctrl n" "Ctrl o" "Ctrl t" "Ctrl s" "Ctrl h" "Ctrl b" "Ctrl g" "Ctrl q"
           }
           locked {
+              unbind "Ctrl g"
+              bind "Alt g" { SwitchToMode "Normal"; }
               bind "Alt n" { GoToNextTab; }
           }
-          shared {
+          shared_except "locked" {
+              bind "Alt g" { SwitchToMode "Locked"; }
+              bind "Alt w" { SwitchToMode "Pane"; }
+              bind "Alt r" { SwitchToMode "Resize"; }
+              bind "Alt t" { SwitchToMode "Tab"; }
+              bind "Alt u" { SwitchToMode "Scroll"; }
+              bind "Alt m" { SwitchToMode "Move"; }
+              bind "Alt a" { SwitchToMode "Session"; }
+              bind "Alt q" { Quit; }
+              bind "Alt n" { GoToNextTab; }
               bind "Alt p" { GoToPreviousTab; }
               bind "Alt x" { CloseFocus; }
               bind "Alt s" { NewPane; }
