@@ -37,10 +37,10 @@
       #   src = pkgs.zsh-powerlevel10k;
       #   file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
       # }
-      {
-        name = "you-should-use";
-        src = "${pkgs.zsh-you-should-use}/share/zsh/plugins/you-should-use";
-      }
+      # {
+      #   name = "you-should-use";
+      #   src = "${pkgs.zsh-you-should-use}/share/zsh/plugins/you-should-use";
+      # }
       {
         name = "fzf-tab";
         src = "${pkgs.zsh-fzf-tab}/share/fzf-tab";
@@ -70,8 +70,6 @@
       nix-clean = "sudo nix-collect-garbage -d";
 
       ns = "niri msg action spawn --";
-
-      top = "btop";
     };
 
     envExtra = ''

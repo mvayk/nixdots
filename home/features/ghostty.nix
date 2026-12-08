@@ -10,6 +10,7 @@
       #copy-on-select = "clipboard";
       clipboard-write = "allow";
       shell-integration-features = ["ssh-env,ssh-terminfo"];
+      shell-integration = ["zsh"];
       theme = "Dream Onward";
       #font-family = "Maple Mono NF";
       font-family = "Annotation Mono";
