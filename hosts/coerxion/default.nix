@@ -10,6 +10,18 @@
     ../../modules/features/gdm.nix
   ];
 
+  boot = {
+    loader.limine = {
+      resolution = "1920x1080";
+      style = {
+        wallpapers = [../../modules/styling/wallpaper.png];
+        wallpaperStyle = "centered";
+        backdrop = "000000";
+        interface.resolution = "1920x1080";
+      };
+    };
+  };
+
   my.desktop.enable = true;
   my.network.enable = true;
   my.media.enable = true;
