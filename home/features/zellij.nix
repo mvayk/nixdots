@@ -136,7 +136,7 @@ in {
 
     settings = {
       show_startup_tips = false;
-      session_serialization = false;
+      session_serialization = true;
       mouse_mode = true;
 
       theme = "noctalia";

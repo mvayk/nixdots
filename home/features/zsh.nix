@@ -87,6 +87,15 @@
     #   export TERM="tmux-256color"
     # fi
     initContent = ''
+      if [[ -n $ZELLIJ ]]; then
+        autoload -Uz add-zsh-hook
+
+        _zj_preexec() { command zellij action rename-tab "''${1%% *}" }
+        _zj_precmd()  { command zellij action rename-tab "''${PWD:t}" }
+
+        add-zsh-hook preexec _zj_preexec
+        add-zsh-hook precmd _zj_precmd
+      fi
 
       export PATH="$HOME/.local/bin:$PATH"
       export PATH=$PATH:/home/mvayk/.spicetify
