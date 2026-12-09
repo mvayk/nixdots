@@ -11,7 +11,7 @@
       font-size = 14;
       #custom-shader-animation = "always";
       #custom-shader = "${config.xdg.configHome}/ghostty/shaders/cursor_tail.glsl";
-      background-opacity = 1.0;
+      background-opacity = 0.8;
       cursor-style = "block";
       shell-integration-features = lib.mkForce ["ssh-env,ssh-terminfo,no-cursor"];
       window-padding-x = 15;
