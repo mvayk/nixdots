@@ -142,7 +142,7 @@ in {
       theme = "noctalia";
     };
 
-    enableZshIntegration = false;
+    enableZshIntegration = true;
     #attachExistingSession = true;
 
     extraConfig = ''
