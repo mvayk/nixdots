@@ -40,7 +40,7 @@
       gap_inner_horizontal = 0;
       gap_inner_vertical = 0;
       gap_outer_horizontal = 8;
-      gap_outer_vertical = 8;
+      gap_outer_vertical = 6;
       # gap_inner_horizontal = 0;
       # gap_inner_vertical = 0;
       # gap_outer_horizontal = 0;
@@ -65,7 +65,7 @@
       group_bar_decorate_corner_radius = 0;
       group_bar_decorate_font_desc = "JetBrainsMono Bold 8";
 
-      blur = 1;
+      blur = 0;
       blur_layer = 1;
       blur_optimized = 0;
       blur_params_radius = 5;

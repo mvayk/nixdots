@@ -12,9 +12,9 @@ order = [ "default" ]
     capsule_fill = "surface"
     capsule_opacity = 0.79999998211860657
     capsule_padding = 8.0
-    capsule_radius = 4
-    capsule_thickness = 0.83999998494982719
-    center = [ "bar", "audio_visualizer", "stopwatch" ]
+    capsule_radius = 0
+    capsule_thickness = 0.79999998584389687
+    center = [ "audio_visualizer" ]
     concave_edge_corners = false
     contact_shadow = true
     end = [
@@ -30,12 +30,12 @@ order = [ "default" ]
         "date",
         "session"
     ]
-    margin_edge = 6
-    margin_ends = "1%"
-    padding = 2
-    radius = 4
+    margin_ends = "0%"
+    padding = 4
+    radius = 0
     shadow = false
-    start = [ "workspaces", "media" ]
+    start = [ "workspaces", "media", "bar", "stopwatch" ]
+    thickness = 33
 
         [bar.default.monitor.DP-2]
         border_width = 0.0
@@ -66,9 +66,6 @@ order = [ "default" ]
         position = "right"
         radius = 0
         start = [ "workspaces", "control-center" ]
-
-[brightness]
-sync_all_monitors = true
 
 [calendar]
 enabled = true
@@ -183,11 +180,11 @@ widget_order = [
 
 [dock]
 auto_hide_reveal_delay_ms = 50
-background_opacity = 0.39999999105930328
+background_opacity = 0.79999998211860657
 border_width = 1.0
 concave_edge_corners = false
 enabled = true
-icon_size = 40
+icon_size = 32
 launcher_icon = "snowflake"
 launcher_position = "start"
 magnification_scale = 2.0
@@ -212,9 +209,10 @@ pinned = [
     "org.kde.discover",
     "io.github.Qalculate.qalculate-qt",
     "org.kde.dolphin",
-    "com.mitchellh.ghostty"
+    "com.mitchellh.ghostty",
+    "ai.opencode.desktop"
 ]
-radius = 4
+radius = 0
 reserve_space = false
 shadow = false
 show_dots = true
@@ -544,7 +542,7 @@ enabled = [ "ezequiel/mango_layouts", "mvayk/mvstopwatch", "noctalia/timer", "no
 
 [shell]
 avatar_path = "/home/mvayk/Pictures/G9rqK0MXQAEclQO.jpg"
-corner_radius_scale = 0.40000000596046448
+corner_radius_scale = 0.15000000223517418
 font_family = "JetBrainsMono NFP"
 polkit_agent = true
 screen_time_enabled = true
@@ -563,7 +561,7 @@ screen_time_enabled = true
     open_near_click_control_center = true
     session_placement = "floating"
     shadow = false
-    transparency_mode = "glass"
+    transparency_mode = "soft"
     wallpaper_placement = "floating"
 
     [shell.shadow]
@@ -572,10 +570,10 @@ screen_time_enabled = true
 
 [theme]
 builtin = "Gruvbox"
-community_palette = "Paradise"
+community_palette = "Mine"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "muted"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "mango", "niri", "qt" ]
@@ -601,10 +599,10 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     recursive = true
 
     [wallpaper.default]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
 
     [wallpaper.last]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
@@ -616,16 +614,16 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_______________________I_REMEMBER_YOU__HARDSTYLE___etoeygmPcic__webm.jpg"
 
     [wallpaper.monitors.DP-4]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
 
     [wallpaper.monitors.DP-5]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-8331do.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
 
     [wallpaper.monitors.WL-1]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_Lyrith____________________rum28o5J5Vo__webm.jpg"
@@ -637,7 +635,6 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
 color_2 = "on_primary"
 
 [widget.bar]
-icon_color = "tertiary"
 type = "noctalia/timer:bar"
 
 [widget.clock]
@@ -656,7 +653,6 @@ rotate_album_art = true
 title_scroll = "always"
 
 [widget.stopwatch]
-icon_color = "tertiary"
 type = "mvayk/mvstopwatch:stopwatch"
 
 [widget.tray]
