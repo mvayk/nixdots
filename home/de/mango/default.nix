@@ -92,7 +92,7 @@ in {
         [
           "SUPER,u,reload_config"
           "SUPER,t,spawn,ghostty"
-          "SUPER,w,spawn,firefox"
+          "SUPER,w,spawn,helium"
           "SUPER,d,spawn,neovide"
           "SUPER,e,spawn,dolphin"
 

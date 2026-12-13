@@ -35,7 +35,7 @@ in {
       environment.systemPackages = [
         #zen-browser.packages.${system}.beta
         #firefox-nightly.packages.${system}.firefox-nightly-bin
-        #helium.packages.${system}.default
+        helium.packages.${system}.default
         #pkgs.chromium
       ];
     })
