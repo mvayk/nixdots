@@ -30,11 +30,12 @@
   my.bundles.workstation.enable = true;
   my.hardware.info.enable = false;
   my.ai.enable = true;
+  my.dev.enable = true;
   my.ai.tools.enable = true;
   my.gaming.enable = true;
   my.gaming.games.enable = false;
   my.gaming.other.enable = false;
-  my.dev.emacs.enable = true;
+  my.dev.emacs.enable = false;
   my.reversing.cli.enable = true;
   my.reversing.gui.enable = true;
 

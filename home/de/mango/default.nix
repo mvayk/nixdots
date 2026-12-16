@@ -36,6 +36,7 @@ in {
       layer_rule=no_animation:1,no_blur:1,layer_name:wayfreeze
       window_rule=is_floating:1,app_id:dolphin
       window_rule=is_floating:1,app_id:io.github.Qalculate.qalculate-qt
+      window_rule=tags:0,app_id:keepassxc
     '';
     settings = {
       sloppy_focus = 1;
@@ -102,8 +103,19 @@ in {
           "SUPER,q,killclient"
           "SUPER,f,togglemaximizescreen"
           "SUPER+SHIFT,f,togglefullscreen"
+          "SUPER+SHIFT+CTRL,f,togglefakefullscreen"
           "SUPER,v,togglefloating"
           "SUPER,r,switch_proportion_preset"
+
+          "SUPER+SHIFT+CTRL,1,toggleview,1"
+          "SUPER+SHIFT+CTRL,2,toggleview,2"
+          "SUPER+SHIFT+CTRL,3,toggleview,3"
+          "SUPER+SHIFT+CTRL,4,toggleview,4"
+          "SUPER+SHIFT+CTRL,6,toggleview,6"
+          "SUPER+SHIFT+CTRL,7,toggleview,7"
+          "SUPER+SHIFT+CTRL,8,toggleview,8"
+          "SUPER+SHIFT+CTRL,9,toggleview,9"
+          "SUPER+SHIFT+CTRL,0,toggleview,0"
           #"SUPER,m,quit"
 
           "SUPER,h,focusdir,left"
@@ -144,7 +156,9 @@ in {
           "SUPER+CTRL,c,setlayout,center_tile"
 
           "SUPER,s,toggleoverview"
+          #"SUPER,s,enteroverview"
           "SUPER,g,togglejump"
+          #"SUPER,y,comboview"
 
           "SUPER+ALT,Tab,overcircle,current_next"
           "SUPER+ALT+SHIFT,Tab,overcircle,current_prev"
@@ -195,6 +209,10 @@ in {
       mousebind = [
         "SUPER,btn_left,moveresize,curmove"
         "SUPER,btn_right,moveresize,curresize"
+      ];
+
+      exec_once = [
+        "keepassxc"
       ];
     };
   };
