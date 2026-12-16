@@ -20,6 +20,7 @@
       #font-style = "Medium";
       #adjust-cell-height = "+20%";
       cursor-style = "block";
+      command = "${lib.getExe pkgs.zellij} attach --create main";
     };
   };
 }
