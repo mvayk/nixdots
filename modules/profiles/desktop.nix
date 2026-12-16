@@ -90,6 +90,7 @@ in {
         qbittorrent
         mission-center
         gparted
+        cool-retro-term
         #rustdesk
       ];
     })

@@ -30,6 +30,7 @@ in {
         #binwalk
         #scanmem
         #pince
+        binsider
       ];
     })
 
