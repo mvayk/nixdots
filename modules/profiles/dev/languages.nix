@@ -14,10 +14,11 @@ in {
     asm.enable = mkSub cfg.enable "assembly: nasm";
     rust.enable = mkSub cfg.enable "Rust: rustc, cargo, clippy, rust-analyzer";
     go.enable = mkSub cfg.enable "Go";
-    java.enable = mkSub cfg.enable "Java: JDK 21 + 17";
+    java.enable = mkSub cfg.enable "Java: JDK 21 + 17 + 25";
     lua.enable = mkSub cfg.enable "Lua: lua, luajit, luarocks, lua-language-server, stylua";
     python.enable = mkSub cfg.enable "Python: python3, pylsp, pynvim";
     node.enable = mkSub cfg.enable "Node.js";
+    bash.enable = mkSub cfg.enable "Bash";
     nix.enable = mkSub cfg.enable "Nix: nil, alejandra";
   };
 
@@ -41,7 +42,11 @@ in {
     (lib.mkIf cfg.go.enable {environment.systemPackages = [pkgs.go];})
 
     (lib.mkIf cfg.java.enable {
-      environment.systemPackages = [pkgs.openjdk21 (lib.lowPrio pkgs.openjdk17)];
+      programs.java = {
+        enable = true;
+        package = pkgs.openjdk25;
+      };
+      environment.systemPackages = [pkgs.openjdk25 (lib.lowPrio pkgs.openjdk21) (lib.lowPrio pkgs.openjdk17)];
     })
 
     (lib.mkIf cfg.lua.enable {
@@ -51,13 +56,20 @@ in {
     (lib.mkIf cfg.python.enable {
       environment.systemPackages = with pkgs; [
         python3
+        pyright
         python3Packages.python-lsp-server
         python3Packages.pynvim
       ];
     })
 
+    (lib.mkIf cfg.bash.enable {
+      environment.systemPackages = with pkgs; [
+        bash-language-server
+      ];
+    })
+
     (lib.mkIf cfg.node.enable {environment.systemPackages = [pkgs.nodejs];})
 
-    (lib.mkIf cfg.nix.enable {environment.systemPackages = with pkgs; [nil alejandra];})
+    (lib.mkIf cfg.nix.enable {environment.systemPackages = with pkgs; [nixd alejandra];})
   ];
 }
