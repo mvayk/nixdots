@@ -2,7 +2,9 @@
   config,
   lib,
   ...
-}: {
+}: let
+  options = import ../../../modules/options.nix;
+in {
   imports = [../../features/ghostty.nix];
 
   programs.ghostty = {
@@ -11,7 +13,7 @@
       font-size = 14;
       #custom-shader-animation = "always";
       #custom-shader = "${config.xdg.configHome}/ghostty/shaders/cursor_tail.glsl";
-      background-opacity = 0.8;
+      background-opacity = options.opacity;
       cursor-style = "block";
       shell-integration-features = lib.mkForce ["ssh-env,ssh-terminfo,no-cursor"];
       window-padding-x = 15;
