@@ -227,7 +227,7 @@
   "matugenTemplateGtk": true,
   "matugenTemplateNiri": true,
   "matugenTemplateHyprland": true,
-  "matugenTemplateMangowc": false,
+  "matugenTemplateMangowc": true,
   "matugenTemplateQt5ct": true,
   "matugenTemplateQt6ct": true,
   "matugenTemplateFirefox": false,
@@ -940,5 +940,8 @@
   "foregroundLayerTransparency": 0.15,
   "controlCenterEditLayout": "docked",
   "screenCornersEnabled": false,
-  "darkSurfaceStyle": "black"
+  "darkSurfaceStyle": "black",
+  "matugenSourceMode": "dominant",
+  "matugenSeedColor": "#ff0000",
+  "terminalPalette": "medium"
 }

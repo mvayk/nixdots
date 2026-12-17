@@ -72,8 +72,6 @@
 
       border_radius = 0;
       border_px = 1;
-      focus_color = "0xFFFFFF66";
-      border_color = "0xFFFFFF22";
 
       shadows = 1;
       shadows_size = 20;
