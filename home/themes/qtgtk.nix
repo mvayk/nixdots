@@ -3,7 +3,13 @@
   config,
   theme,
   ...
-}: {
+}: let
+  colorSchemes = {
+    dank = "matugen";
+    serpantinum = "serpantinum";
+  };
+  colorSchemePath = "${config.home.homeDirectory}/.config/qt6ct/colors/${colorSchemes.${theme} or "noctalia"}.conf";
+in {
   home.pointerCursor = {
     enable = true;
     package = pkgs.apple-cursor;
@@ -24,11 +30,7 @@
         icon_theme = "Colloid-Dark";
         standard_dialogs = "xdgdesktopportal";
         custom_palette = true;
-        color_scheme_path = "${config.home.homeDirectory}/.config/qt6ct/colors/${
-          if theme == "dank"
-          then "matugen"
-          else "noctalia"
-        }.conf";
+        color_scheme_path = colorSchemePath;
       };
       Fonts = {
         general = "\"JetBrainsMono,11\"";
@@ -40,11 +42,7 @@
         icon_theme = "Colloid-Dark";
         standard_dialogs = "xdgdesktopportal";
         custom_palette = true;
-        color_scheme_path = "${config.home.homeDirectory}/.config/qt6ct/colors/${
-          if theme == "dank"
-          then "matugen"
-          else "noctalia"
-        }.conf";
+        color_scheme_path = colorSchemePath;
       };
       Fonts = {
         general = "\"JetBrainsMono,11\"";

@@ -18,6 +18,7 @@
     mango = {
       #url = "github:mangowm/mango";
       url = "github:mangowm/mango/91b13265bbb988bb4ac03ce470d183e24cbc3d77";
+      inputs.scenefx.url = "git+https://github.com/wlrfx/scenefx?ref=refs/pull/208/head";
     };
 
     niri = {
@@ -68,6 +69,10 @@
     pwndbg = {
       url = "github:pwndbg/pwndbg";
     };
+
+    serpantinum = {
+      url = "github:ilyamiro/serpantinum";
+    };
   };
 
   outputs = {
@@ -77,6 +82,7 @@
     sops-nix,
     zjstatus,
     spicetify-nix,
+    serpantinum,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -100,7 +106,7 @@
         cinnamon = ["default"];
         niri = ["noctalia" "dank"];
         hyprland = ["noctalia" "dank"];
-        mango = ["noctalia" "dank"];
+        mango = ["noctalia" "dank" "serpantinum"];
       };
     };
 
@@ -143,6 +149,7 @@
           sops-nix.nixosModules.sops
           spicetify-nix.nixosModules.default
           home-manager.nixosModules.home-manager
+          serpantinum.nixosModules.default
           {
             home-manager = {
               useGlobalPkgs = true;
