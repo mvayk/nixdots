@@ -15,7 +15,8 @@ in {
 
   config = lib.mkMerge [
     (lib.mkIf cfg.tools.enable {
-      environment.systemPackages = with pkgs; [inetutils dnsmasq iw nmap];
+      programs.wireshark.enable = true;
+      environment.systemPackages = with pkgs; [inetutils dnsmasq iw nmap termshark wireshark];
     })
     (lib.mkIf cfg.smb.enable {
       environment.systemPackages = with pkgs; [samba cifs-utils];

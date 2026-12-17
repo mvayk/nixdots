@@ -55,6 +55,7 @@
       ll = "lsd";
       la = "lsd -la";
       lt = "lsd --tree --depth 2";
+      yazi = "y";
 
       lla = "lsd -la";
       tree = "lsd --tree";

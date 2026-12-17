@@ -13,6 +13,7 @@
       "input"
       "render"
       "ydotool"
+      "wireshark"
     ];
     #hashedPasswordFile = "/run/secrets/mvayk-password";
   };

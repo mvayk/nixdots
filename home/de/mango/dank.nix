@@ -1,9 +1,9 @@
-{pkgs, ...}: {
+{...}: {
   imports = [../../themes/dank/default.nix];
 
   wayland.windowManager.mango = {
     extraConfig = ''
-      source=./noctalia.conf
+      source=./dms/colors.conf
 
       animation_curve_open=0.46,1.0,0.29,0.99
       animation_curve_move=0.46,1.0,0.29,0.99
@@ -16,43 +16,42 @@
     settings = {
       env = [
         "QT_QPA_PLATFORMTHEME,qt6ct"
+        "QSG_RENDER_LOOP,threaded"
       ];
       animations = 1;
-      layer_animations = 0;
+      layer_animations = 1;
 
       animation_type_open = "zoom";
-      animation_type_close = "slide";
-      layer_animation_type_open = "slide";
-      layer_animation_type_close = "slide";
+      animation_type_close = "zoom";
+      layer_animation_type_open = "zoom";
+      layer_animation_type_close = "fade";
 
-      zoom_initial_ratio = 0.2;
+      animation_fade_in = 1;
+      animation_fade_out = 1;
+
+      zoom_initial_ratio = 0.6;
       zoom_end_ratio = 0.8;
 
-      animation_duration_move = 500;
-      animation_duration_open = 400;
-      animation_duration_tag = 300;
-      animation_duration_close = 300;
-      animation_duration_focus = 0;
+      animation_duration_move = 450;
+      animation_duration_open = 350;
+      animation_duration_tag = 350;
+      animation_duration_close = 250;
+      animation_duration_focus = 150;
 
-      gap_inner_horizontal = 14;
-      gap_inner_vertical = 14;
-      gap_outer_horizontal = 28;
-      gap_outer_vertical = 28;
+      gap_inner_horizontal = 0;
+      gap_inner_vertical = 0;
+      gap_outer_horizontal = 8;
+      gap_outer_vertical = 6;
+      # gap_inner_horizontal = 0;
+      # gap_inner_vertical = 0;
+      # gap_outer_horizontal = 0;
+      # gap_outer_vertical = 0;
 
-      border_px = 1;
-      focus_color = "0xFFFFFFFF";
-      border_color = "0x000000FF";
       root_color = "0x00000000";
 
-      border_radius = 0;
-
-      shadows = 1;
       shadow_only_floating = 0;
-      shadows_size = 4;
-      shadows_blur = 5;
       shadows_position_x = 0;
       shadows_position_y = 0;
-      shadows_color = "0x00000060";
       group_bar_decorate_border_width = 2;
       group_bar_height = 16;
       group_bar_decorate_corner_radius = 0;
@@ -63,10 +62,23 @@
       blur_optimized = 0;
       blur_params_radius = 2;
       blur_params_num_passes = 1;
-      blur_params_noise = 0.02;
-      blur_params_brightness = 1;
-      blur_params_contrast = 1;
-      blur_params_saturation = 5; #1.2
+      blur_params_noise = 0.0;
+      blur_params_brightness = 1.0;
+      blur_params_contrast = 1.0;
+      blur_params_saturation = 1.3;
+
+      # focused_opacity = 0.88;
+      # unfocused_opacity = 0.78;
+
+      border_radius = 0;
+      border_px = 1;
+      focus_color = "0xFFFFFF66";
+      border_color = "0xFFFFFF22";
+
+      shadows = 1;
+      shadows_size = 20;
+      shadows_blur = 12;
+      shadows_color = "0x00000050";
 
       tab_bar_height = 16;
       tab_bar_decorate_font_desc = "JetBrainsMono Bold 8";

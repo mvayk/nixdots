@@ -177,8 +177,8 @@ in {
               bind "Alt n" { GoToNextTab; }
               bind "Alt p" { GoToPreviousTab; }
               bind "Alt x" { CloseFocus; }
-              bind "Alt v" { NewPane "Down"; }
-              bind "Alt s" { NewPane "Right"; }
+              bind "Alt s" { NewPane "Down"; }
+              bind "Alt v" { NewPane "Right"; }
           }
       }
 

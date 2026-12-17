@@ -68,13 +68,24 @@ in {
         viddy
         ttyplot
         dooit
+        kmon
+        hexyl
+        nvtop
+        s-tui
+        sampler
+        glances
+        iftop
+        nethogs
+        lnav
       ];
     })
 
     (lib.mkIf cfg.fun.enable {
       environment.systemPackages = with pkgs; [
+        trippy
         genact
-        hollywood
+        # hollywood | broken
+        binocle
         confetty
         cmatrix
         neo
