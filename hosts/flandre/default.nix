@@ -63,10 +63,14 @@
 
   networking.hostName = "flandre";
 
+  hardware.enableRedistributableFirmware = true;
+
   services = {
     xserver.videoDrivers = [
       "nvidia"
     ];
+
+    blueman.enable = true;
 
     ratbagd.enable = true;
     hardware.openrgb.enable = false;
@@ -87,7 +91,12 @@
       enable = true;
       daemon.enable = true;
     };
-    bluetooth.enable = true;
+
+    bluetooth = {
+      enable = true;
+      powerOnBoot = false;
+    };
+
     uinput.enable = true;
 
     graphics = {
