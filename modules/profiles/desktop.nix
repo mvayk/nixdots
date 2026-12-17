@@ -90,7 +90,7 @@ in {
         qbittorrent
         mission-center
         gparted
-        cool-retro-term
+        (callPackage ../nixpkgs/cool-retro-term/package.nix {})
         #rustdesk
       ];
     })
