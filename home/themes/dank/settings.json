@@ -448,7 +448,8 @@
       "islandExpandedOpacity": -1,
       "islandActivityColors": false,
       "islandSatelliteBackground": false,
-      "islandSatellitePosition": "edges"
+      "islandSatellitePosition": "edges",
+      "islandHighContrast": false
     },
     {
       "id": "dot1793430277310",

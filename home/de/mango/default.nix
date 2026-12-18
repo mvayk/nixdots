@@ -58,6 +58,17 @@ in {
       scroller_default_proportion = 1.0;
       scroller_prefer_center = 0;
       scroller_proportion_preset = "0.5,0.333333,0.666667";
+      tag_rule = [
+        "id:1,monitor_name:DP-3,layout_name:dwindle"
+        "id:2,monitor_name:DP-3,layout_name:dwindle"
+        "id:3,monitor_name:DP-3,layout_name:dwindle"
+        "id:4,monitor_name:DP-3,layout_name:dwindle"
+        "id:5,monitor_name:DP-3,layout_name:dwindle"
+        "id:6,monitor_name:DP-3,layout_name:dwindle"
+        "id:7,monitor_name:DP-3,layout_name:dwindle"
+        "id:8,monitor_name:DP-3,layout_name:dwindle"
+        "id:9,monitor_name:DP-3,layout_name:dwindle"
+      ];
       # tag_rule = [
       #   "id:1,layout_name:scroller"
       #   "id:2,layout_name:tile"
@@ -152,6 +163,8 @@ in {
           "SUPER+CTRL,s,setlayout,scroller"
           "SUPER+CTRL,g,setlayout,grid"
           "SUPER+CTRL,d,setlayout,dwindle"
+          "SUPER,y,dwindle_toggle_split_direction"
+
           "SUPER+CTRL,m,setlayout,monocle"
           "SUPER+CTRL,c,setlayout,center_tile"
 

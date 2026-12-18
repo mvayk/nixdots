@@ -129,14 +129,12 @@
     '';
   };
 in {
-  home.packages = [pwn];
-
   programs.zellij = {
     enable = true;
 
     settings = {
       show_startup_tips = false;
-      session_serialization = true;
+      session_serialization = false;
       mouse_mode = true;
 
       theme = "noctalia";
@@ -203,6 +201,26 @@ in {
     layout {
       pane
       ${zjstatusPane}
+    }
+  '';
+
+  xdg.configFile."zellij/layouts/monitor.kdl".text = ''
+    layout {
+      default_tab_template {
+        children
+        ${zjstatusPane}
+      }
+
+      tab name="system" focus=true {
+        pane split_direction="vertical" {
+          pane size="60%" command="btm"
+          pane split_direction="horizontal" {
+            pane command="nvtop"
+            pane size="30%" command="wiremix" {
+            }
+          }
+        }
+      }
     }
   '';
 }

@@ -70,14 +70,16 @@ in {
         dooit
         kmon
         hexyl
-        nvtop
         s-tui
         sampler
         glances
         iftop
         nethogs
+        bottom
         lnav
         usbutils
+        wiremix
+        nvtop
       ];
     })
 
@@ -107,6 +109,7 @@ in {
         ttyper
         onefetch
         nms
+        macchina
       ];
     })
   ];
