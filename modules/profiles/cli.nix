@@ -77,6 +77,7 @@ in {
         iftop
         nethogs
         lnav
+        usbutils
       ];
     })
 

@@ -44,11 +44,12 @@
       "kernel.yama.ptrace_scope" = 0;
     };
 
-    kernelParams = ["usbhid.mousepoll=8" "nvidia-drm.fbdev=1" "nvidia-drm.modeset=1"];
+    kernelParams = ["usbhid.mousepoll=8" "nvidia-drm.fbdev=1" "nvidia-drm.modeset=1" "acpi_enforce_resources=lax"];
     blacklistedKernelModules = ["wacom" "hid_uclogic" "hid_huion"];
 
     kernelModules = [
       "uinput"
+      "i2c-dev"
       "v4l2loopback"
     ];
 
@@ -73,7 +74,11 @@
     blueman.enable = true;
 
     ratbagd.enable = true;
-    hardware.openrgb.enable = false;
+    hardware.openrgb = {
+      enable = true;
+      motherboard = "amd";
+      startupProfile = "redblack";
+    };
 
     udev.extraRules = ''
       SUBSYSTEM=="usb",    ATTRS{idVendor}=="28bd", ATTRS{idProduct}=="091b", MODE="0666"
@@ -83,6 +88,7 @@
 
     udev.packages = [
       pkgs.via
+      pkgs.liquidctl
     ];
   };
 
@@ -113,6 +119,8 @@
     };
   };
 
+  hardware.i2c.enable = true;
+
   fonts.fontconfig.enable = true;
 
   programs.xppen = {
@@ -121,7 +129,8 @@
   };
 
   environment.systemPackages = with pkgs; [
-    #openrgb-with-all-plugins
+    liquidctl
+    openrgb-with-all-plugins
     (llama-cpp.override {
       cudaSupport = true;
     })
