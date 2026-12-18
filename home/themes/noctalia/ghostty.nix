@@ -22,9 +22,10 @@ in {
       #background-opacity-cells = true;
       #font-family = "Mononoki Nerd Font Mono";
       #font-family = "JetBrainsMono Nerd Font Mono";
-      font-family = "Annotation Mono";
+      #font-family = "Annotation Mono";
+      font-family = "Agave Nerd Font Mono";
       #font-style = "Medium";
-      adjust-cell-height = "+20%";
+      #adjust-cell-height = "+20%";
       #cursor-style = "underline";
       #theme = "Oxocarbon";
       theme = lib.mkForce "noctalia";

@@ -60,20 +60,21 @@
       shadows_position_x = 0;
       shadows_position_y = 0;
       shadows_color = "0x00000060";
+
       group_bar_decorate_border_width = 2;
       group_bar_height = 16;
       group_bar_decorate_corner_radius = 0;
       group_bar_decorate_font_desc = "JetBrainsMono Bold 8";
 
-      blur = 0;
+      blur = 1;
       blur_layer = 1;
       blur_optimized = 0;
-      blur_params_radius = 5;
+      blur_params_radius = 2;
       blur_params_num_passes = 1;
-      blur_params_noise = 0.02;
-      blur_params_brightness = 1;
-      blur_params_contrast = 1;
-      blur_params_saturation = 5; #1.2
+      blur_params_noise = 0.0;
+      blur_params_brightness = 1.0;
+      blur_params_contrast = 1.0;
+      blur_params_saturation = 1.3;
 
       tab_bar_height = 16;
       tab_bar_decorate_font_desc = "JetBrainsMono Bold 8";

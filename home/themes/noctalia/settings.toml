@@ -1,22 +1,23 @@
 config_version = 20
 
 [bar]
-order = [ "default" ]
+order = [ "default", "island" ]
 
     [bar.default]
     auto_hide_reserve_space = true
-    background_opacity = 0.0
+    background_opacity = 0.8
     capsule = true
     capsule_border = "primary"
     capsule_border_width = 0.5
     capsule_fill = "surface"
-    capsule_opacity = 0.79999998211860657
+    capsule_opacity = 0.7999999821186066
     capsule_padding = 8.0
     capsule_radius = 0
-    capsule_thickness = 0.79999998584389687
+    capsule_thickness = 0.7999999858438969
     center = [ "audio_visualizer" ]
     concave_edge_corners = false
     contact_shadow = true
+    enabled = false
     end = [
         "taskbar",
         "tray",
@@ -24,7 +25,6 @@ order = [ "default" ]
         "volume",
         "brightness",
         "battery",
-        "widget",
         "notifications",
         "clock",
         "date",
@@ -35,43 +35,32 @@ order = [ "default" ]
     radius = 0
     shadow = false
     start = [ "workspaces", "media", "bar", "stopwatch" ]
-    thickness = 33
-
-        [bar.default.monitor.DP-2]
-        border_width = 0.0
-        contact_shadow = false
-        margin_edge = 0
-        margin_ends = 0
-        panel_overlap = 0
-        radius_top_left = 0
-        radius_top_right = 0
+    thickness = 37
 
         [bar.default.monitor.DP-3]
-        border_width = 0.0
-        center = [ "lock_keys", "weather", "clock" ]
-        end = [
-            "tray",
-            "battery",
-            "brightness",
-            "volume",
-            "input_volume",
-            "network",
-            "bluetooth",
-            "clipboard",
-            "notifications",
-            "session"
-        ]
-        margin_edge = 0
-        margin_ends = 0
-        position = "right"
-        radius = 0
-        start = [ "workspaces", "control-center" ]
+        enabled = false
+
+    [bar.island]
+    background_opacity = 0.8
+    center = [ "audio_visualizer", "media", "audio_visualizer" ]
+    enabled = true
+    end = [ "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery" ]
+    font_family = "SF Pro Rounded"
+    margin_edge = 8
+    margin_ends = "33%"
+    radius = 15
+    start = [ "workspaces", "clock", "stopwatch_2" ]
+
+        [bar.island.monitor.DP-3]
+        margin_ends = "18%"
+
+[bluetooth]
+connection_notifications = true
 
 [calendar]
 enabled = true
 
 [control_center]
-show_shortcut_labels = false
 sidebar = "none"
 sidebar_section = "none"
 width = 810
@@ -81,14 +70,7 @@ width = 810
 
 [desktop_widgets]
 schema_version = 2
-widget_order = [
-    "desktop-widget-0000000000000007",
-    "desktop-widget-0000000000000003",
-    "desktop-widget-0000000000000004",
-    "desktop-widget-0000000000000005",
-    "desktop-widget-0000000000000006",
-    "desktop-widget-0000000000000008"
-]
+widget_order = [ "desktop-widget-0000000000000003" ]
 
     [desktop_widgets.grid]
     cell_size = 16
@@ -108,82 +90,22 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
         background = false
-        background_opacity = 1.0
+        background_opacity = 0.8
         bloom_intensity = 0.0
         fade_when_idle = true
-        inner_diameter = 0.70000000000000007
+        inner_diameter = 0.7000000000000001
         primary_color = "primary"
         rotation_speed = 2.0
         secondary_color = "secondary"
         sensitivity = 1.0
         visualization_mode = "wave_rings"
-        wave_thickness = 0.80000000000000004
-
-    [desktop_widgets.widget.desktop-widget-0000000000000004]
-    box_height = 304.0
-    box_width = 352.0
-    cx = 1200.0
-    cy = 290.0
-    output = "DP-3"
-    placement_height = 2560.0
-    placement_width = 1440.0
-    rotation = 0.0
-    type = "sysmon"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
-        stat = "cpu_usage"
-        stat2 = "cpu_temp"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000005]
-    box_height = 144.0
-    box_width = 496.0
-    cx = 280.0
-    cy = 218.0
-    output = "DP-3"
-    placement_height = 2560.0
-    placement_width = 1440.0
-    rotation = 0.0
-    type = "clock"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000006]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 340.0
-    cy = 515.0
-    output = "DP-3"
-    placement_height = 2560.0
-    placement_width = 1440.0
-    rotation = 0.0
-    type = "calendar"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000007]
-    box_height = 224.0
-    box_width = 592.0
-    cx = 1080.0
-    cy = 576.0
-    output = "DP-3"
-    placement_height = 2560.0
-    placement_width = 1440.0
-    rotation = 0.0
-    type = "media_player"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000008]
-    box_height = 144.0
-    box_width = 240.0
-    cx = 672.0
-    cy = 220.0
-    output = "DP-3"
-    placement_height = 2560.0
-    placement_width = 1440.0
-    rotation = 0.0
-    type = "weather"
+        wave_thickness = 0.8
 
 [dock]
 auto_hide_reveal_delay_ms = 50
-background_opacity = 0.79999998211860657
+background_opacity = 0.8
 border_width = 1.0
 concave_edge_corners = false
-enabled = true
 icon_size = 32
 launcher_icon = "snowflake"
 launcher_position = "start"
@@ -212,13 +134,12 @@ pinned = [
     "com.mitchellh.ghostty",
     "ai.opencode.desktop"
 ]
-radius = 0
 reserve_space = false
-shadow = false
 show_dots = true
 smart_auto_hide = true
 
     [dock.monitor.HDMI-A-2]
+    background_opacity = 0.8
     enabled = false
 
 [keybinds]
@@ -260,7 +181,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -289,7 +210,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -318,7 +239,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -347,7 +268,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-4".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -376,7 +297,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-5".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -405,7 +326,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -434,7 +355,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -463,7 +384,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
         background_color = "surface_container"
-        background_opacity = 1.0
+        background_opacity = 0.8
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -480,7 +401,7 @@ widget_order = [
         show_weather = true
 
 [notification]
-background_opacity = 0.79999998211860657
+background_opacity = 0.8
 filter_order = [ "filter" ]
 layer = "overlay"
 offset_x = 25
@@ -495,7 +416,7 @@ offset_x = 25
     show_toast = false
 
 [osd]
-background_opacity = 0.79999998211860657
+background_opacity = 0.8
 offset_y = 100
 position = "bottom_center"
 position_vertical = "center_right"
@@ -542,10 +463,10 @@ enabled = [ "ezequiel/mango_layouts", "mvayk/mvstopwatch", "noctalia/timer", "no
 
 [shell]
 avatar_path = "/home/mvayk/Pictures/G9rqK0MXQAEclQO.jpg"
-corner_radius_scale = 0.15000000223517418
 font_family = "JetBrainsMono NFP"
 polkit_agent = true
 screen_time_enabled = true
+settings_window_translucent = true
 
     [shell.animation]
     speed = 1.1000000163912773
@@ -560,25 +481,26 @@ screen_time_enabled = true
     floating_offset = 0
     open_near_click_control_center = true
     session_placement = "floating"
-    shadow = false
-    transparency_mode = "soft"
+    transparency_mode = "glass"
     wallpaper_placement = "floating"
 
     [shell.shadow]
-    alpha = 0.99999997764825821
+    alpha = 0.9999999776482582
     direction = "center"
 
 [theme]
 builtin = "Gruvbox"
-community_palette = "Mine"
+community_palette = "Garnet"
 mode = "dark"
+pure_black_dark = true
 source = "wallpaper"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "vibrant"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "mango", "niri", "qt" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "mango", "niri", "qt" ]
     community_ids = [
         "opencode",
+        "pear-desktop",
         "spicetify",
         "zen-browser",
         "discord",
@@ -586,8 +508,12 @@ wallpaper_scheme = "m3-content"
         "zed",
         "prismlauncher",
         "whitesur-icons",
+        "bat",
+        "fzf",
+        "glow",
         "lsd",
         "starship",
+        "yazi",
         "zellij"
     ]
 
@@ -599,10 +525,10 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     recursive = true
 
     [wallpaper.default]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
 
     [wallpaper.last]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
@@ -611,19 +537,19 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_______________________I_REMEMBER_YOU__HARDSTYLE___etoeygmPcic__webm.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
 
     [wallpaper.monitors.DP-4]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
 
     [wallpaper.monitors.DP-5]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/27-Golden-Gate-Bridge.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/mvayk/Pictures/wallpapers/wallhaven-5w2qg7.jpg"
+    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
 
     [wallpaper.monitors.WL-1]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_Lyrith____________________rum28o5J5Vo__webm.jpg"
@@ -650,16 +576,17 @@ circular_album_art = true
 hide_when_no_media = true
 max_length = 398
 rotate_album_art = true
+show_progress = true
 title_scroll = "always"
 
 [widget.stopwatch]
 type = "mvayk/mvstopwatch:stopwatch"
 
+[widget.stopwatch_2]
+type = "mvayk/mvstopwatch:stopwatch"
+
 [widget.tray]
 drawer = true
-
-[widget.widget]
-type = "ashur-d/wallpaper-widget:widget"
 
 [widget.workspaces]
 focused_output_only = true
