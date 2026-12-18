@@ -338,7 +338,7 @@
       "spacing": 0,
       "innerPadding": 0,
       "bottomGap": 0,
-      "transparency": 0,
+      "transparency": 0.8,
       "widgetTransparency": 0.6,
       "squareCorners": true,
       "noBackground": false,
@@ -439,7 +439,16 @@
           "id": "tray",
           "enabled": true
         }
-      ]
+      ],
+      "islandPalette": "default",
+      "islandHomeClockDisplay": "both",
+      "islandHomeVolumeDisplay": "both",
+      "islandHomeCompactTight": false,
+      "islandPillShape": true,
+      "islandExpandedOpacity": -1,
+      "islandActivityColors": false,
+      "islandSatelliteBackground": false,
+      "islandSatellitePosition": "edges"
     },
     {
       "id": "dot1793430277310",
