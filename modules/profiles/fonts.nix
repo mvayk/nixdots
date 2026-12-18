@@ -35,8 +35,10 @@
       nerd-fonts.atkynson-mono
       nerd-fonts.tinos
       nerd-fonts.open-dyslexic
+      nerd-fonts.agave
       maple-mono.NF
       annotation-mono
+      nerd-fonts.droid-sans-mono
     ];
   };
 }

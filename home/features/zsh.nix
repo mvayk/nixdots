@@ -56,7 +56,8 @@
       la = "lsd -la";
       lt = "lsd --tree --depth 2";
 
-      zj = "zellij";
+      zj = "zellij -l welcome";
+      zij = "zellij";
 
       lla = "lsd -la";
       tree = "lsd --tree";

@@ -213,10 +213,12 @@ in {
 
       tab name="system" focus=true {
         pane split_direction="vertical" {
-          pane size="60%" command="btm"
+          pane size="75%" command="btm"
           pane split_direction="horizontal" {
             pane command="nvtop"
-            pane size="30%" command="wiremix" {
+            pane size="20%" command="wiremix" {
+            }
+            pane size="10%" command="cava" {
             }
           }
         }

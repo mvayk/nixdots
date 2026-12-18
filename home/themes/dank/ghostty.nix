@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   config,
   ...
 }: {
@@ -9,10 +10,11 @@
     enable = true;
 
     settings = {
-      font-family = "DaddyTimeMono Nerd Font Mono";
+      font-family = "Agave Nerd Font Mono";
       font-size = 16;
       background-opacity = 0.6;
-      cursor-style = "underline";
+      shell-integration-features = lib.mkForce ["ssh-env,ssh-terminfo,no-cursor"];
+      cursor-style = lib.mkForce ["underline"];
       theme = "dankcolors";
       adjust-cell-height = "5%";
       window-padding-x = 10;
