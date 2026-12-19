@@ -36,6 +36,8 @@
 
   programs.pay-respects.enable = true;
 
+  programs.zoxide.enable = true;
+
   programs.zsh = {
     enable = true;
     autosuggestion.enable = false;

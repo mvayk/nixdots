@@ -43,7 +43,7 @@ order = [ "default", "island" ]
     [bar.island]
     background_opacity = 0.8
     center = [ "audio_visualizer", "media", "audio_visualizer" ]
-    enabled = true
+    contact_shadow = true
     end = [ "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery" ]
     font_family = "SF Pro Rounded"
     margin_edge = 8
@@ -493,7 +493,7 @@ builtin = "Gruvbox"
 community_palette = "Garnet"
 mode = "dark"
 pure_black_dark = true
-source = "wallpaper"
+source = "community"
 wallpaper_scheme = "vibrant"
 
     [theme.templates]
@@ -574,7 +574,7 @@ show_glyph = false
 [widget.media]
 circular_album_art = true
 hide_when_no_media = true
-max_length = 398
+max_length = 230
 rotate_album_art = true
 show_progress = true
 title_scroll = "always"
