@@ -11,128 +11,100 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
-    settings = {
-      "$mainMod" = "SUPER";
+    configType = "lua";
+  };
 
-      env = [
-        "XDG_CURRENT_DESKTOP,Hyprland"
-      ];
+  xdg.configFile."hypr/hyprland.lua".text = ''
+    local mod = "SUPER"
 
-      exec-once = [
-      ];
+    hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 
+    hl.config({
       input = {
-        kb_layout = "us";
-        kb_options = "caps:escape_shifted_capslock";
-        accel_profile = "flat";
-        force_no_accel = 1;
-        follow_mouse = 1;
-        sensitivity = 3;
-        touchpad.natural_scroll = false;
-        touchpad.scroll_factor = 0.25;
-      };
+        kb_layout = "us",
+        kb_options = "caps:escape_shifted_capslock",
+        accel_profile = "flat",
+        force_no_accel = 1,
+        follow_mouse = 1,
+        sensitivity = 1,
+        touchpad = {
+          natural_scroll = false,
+          scroll_factor = 0.25,
+        },
+      },
 
       dwindle = {
-        #pseudotile = true;
-        preserve_split = true;
-      };
+        preserve_split = true,
+      },
 
       misc = {
-        force_default_wallpaper = 0;
-        disable_hyprland_logo = true;
-      };
+        force_default_wallpaper = 0,
+        disable_hyprland_logo = true,
+      },
+    })
 
-      windowrule = [
-        "immediate on, match:class ^(osu!)$"
-      ];
+    hl.window_rule({
+      match = { class = "^(osu!)$" },
+      immediate = true,
+    })
 
-      bind =
-        [
-          "$mainMod, M, exit,"
-          "$mainMod, E, exec, dolphin"
-          "$mainMod, T, exec, ghostty"
-          #"$mainMod, W, exec, ${if machine == "coerxion" then "nvidia-offload firefox" else "firefox"}"
-          "$mainMod, W, exec, firefox"
-          "$mainMod, V, togglefloating,"
-          "$mainMod, P, pseudo,"
-          "$mainMod, N, layoutmsg, swapsplit,"
-          "$mainMod, F, fullscreen"
-          "$mainMod, Q, killactive,"
-          ", End, exec, grim -g \"$(slurp)\" - | tee ~/Documents/sync/pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy"
+    ${
+      if machine == "flandre"
+      then ''
+        hl.monitor({ output = "DP-2", mode = "2560x1440@240", position = "0x720",    scale = 1 })
+        hl.monitor({ output = "DP-1", mode = "2560x1440@240", position = "2560x720", scale = 1 })
+        hl.monitor({ output = "DP-3", mode = "2560x1440@240", position = "5120x0",   scale = 1, transform = 3 })
+      ''
+      else ''
+        hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "0x0", scale = 1 })
+      ''
+    }
 
-          "$mainMod, H, movefocus, l"
-          "$mainMod, L, movefocus, r"
-          "$mainMod, K, movefocus, u"
-          "$mainMod, J, movefocus, d"
+    hl.bind(mod .. " + M", hl.dsp.exit())
+    hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
+    hl.bind(mod .. " + T", hl.dsp.exec_cmd("ghostty"))
+    hl.bind(mod .. " + W", hl.dsp.exec_cmd("firefox"))
+    hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+    hl.bind(mod .. " + P", hl.dsp.window.pseudo())
+    hl.bind(mod .. " + N", hl.dsp.layout("swapsplit"))
+    hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+    hl.bind(mod .. " + Q", hl.dsp.window.close())
 
-          "$mainMod SHIFT, H, movewindow, l"
-          "$mainMod SHIFT, L, movewindow, r"
-          "$mainMod SHIFT, K, movewindow, u"
-          "$mainMod SHIFT, J, movewindow, d"
+    hl.bind("End", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | tee ~/Documents/sync/pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy]]))
 
-          "$mainMod ALT, L, resizeactive,  10 0"
-          "$mainMod ALT, H, resizeactive, -10 0"
-          "$mainMod ALT, K, resizeactive, 0 -10"
-          "$mainMod ALT, J, resizeactive, 0  10"
+    local dirs = { H = "left", L = "right", K = "up", J = "down" }
+    for key, dir in pairs(dirs) do
+      hl.bind(mod .. " + " .. key, hl.dsp.focus({ direction = dir }))
+      hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ direction = dir }))
+    end
 
-          "$mainMod, 1, workspace, 1"
-          "$mainMod, 2, workspace, 2"
-          "$mainMod, 3, workspace, 3"
-          "$mainMod, 4, workspace, 4"
-          "$mainMod, 5, workspace, 5"
-          "$mainMod, 6, workspace, 6"
-          "$mainMod, 7, workspace, 7"
-          "$mainMod, 8, workspace, 8"
-          "$mainMod, 9, workspace, 9"
-          "$mainMod, 0, workspace, 10"
+    hl.bind(mod .. " + ALT + L", hl.dsp.window.resize({ x = 10,  y = 0,   relative = true }))
+    hl.bind(mod .. " + ALT + H", hl.dsp.window.resize({ x = -10, y = 0,   relative = true }))
+    hl.bind(mod .. " + ALT + K", hl.dsp.window.resize({ x = 0,   y = -10, relative = true }))
+    hl.bind(mod .. " + ALT + J", hl.dsp.window.resize({ x = 0,   y = 10,  relative = true }))
 
-          "$mainMod SHIFT, 1, movetoworkspace, 1"
-          "$mainMod SHIFT, 2, movetoworkspace, 2"
-          "$mainMod SHIFT, 3, movetoworkspace, 3"
-          "$mainMod SHIFT, 4, movetoworkspace, 4"
-          "$mainMod SHIFT, 5, movetoworkspace, 5"
-          "$mainMod SHIFT, 6, movetoworkspace, 6"
-          "$mainMod SHIFT, 7, movetoworkspace, 7"
-          "$mainMod SHIFT, 8, movetoworkspace, 8"
-          "$mainMod SHIFT, 9, movetoworkspace, 9"
-          "$mainMod SHIFT, 0, movetoworkspace, 10"
+    for i = 1, 10 do
+      local key = tostring(i % 10)
+      hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+      hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    end
 
-          "$mainMod, S, togglespecialworkspace, magic"
-          "$mainMod SHIFT, S, movetoworkspace, special:magic"
+    hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+    hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
-          "$mainMod, mouse_down, workspace, e+1"
-          "$mainMod, mouse_up,   workspace, e-1"
-        ]
-        ++ lib.optionals (machine == "coerxion") [
-          ",XF86AudioRaiseVolume,  exec, pamixer --increase 5"
-          ",XF86AudioLowerVolume,  exec, pamixer --decrease 5"
-          ",XF86MonBrightnessUp,   exec, brightnessctl set 1%+"
-          ",XF86MonBrightnessDown, exec, brightnessctl set 1%-"
-        ];
+    hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+    hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
-      bindl = lib.optionals (machine == "coerxion") [
-        ", switch::Lid Switch, exec, hyprlock && systemctl suspend"
-      ];
+    hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+    hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-      bindm = [
-        "$mainMod, mouse:272, movewindow"
-        "$mainMod, mouse:273, resizewindow"
-      ];
+    ${lib.optionalString (machine == "coerxion") ''
+      hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("pamixer --increase 5"))
+      hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("pamixer --decrease 5"))
+      hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 1%+"))
+      hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 1%-"))
 
-      monitor =
-        if machine == "flandre"
-        then [
-          "DP-2, 2560x1440@240, 0x720,    1"
-          "DP-1, 2560x1440@240, 2560x720, 1"
-          "DP-3, 2560x1440@240, 5120x0,   1, transform, 3"
-        ]
-        else [
-          "eDP-1, 1920x1080@144.00, 0x0, 1"
-        ];
-
-      # workspace = lib.optionals (machine == "flandre") [
-      #   "1, monitor:HDMI-A-1, gapsin:0, gapsout:0, bordersize:0, rounding:false, decorate:false"
-      # ];
-    };
-  };
+      hl.bind("switch:Lid Switch", hl.dsp.exec_cmd("hyprlock && systemctl suspend"), { locked = true })
+    ''}
+  '';
 }

@@ -103,7 +103,8 @@
         kde = ["default"];
         cinnamon = ["default"];
         niri = ["dank"];
-        hyprland = ["noctalia"];
+        hyprland = ["noctalia" "serpantinum"];
+        mango = ["noctalia" "dank" "serpantinum"];
       };
 
       flandre = {

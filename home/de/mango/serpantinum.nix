@@ -16,8 +16,8 @@
         "QT_QPA_PLATFORMTHEME,qt6ct"
         "QSG_RENDER_LOOP,threaded"
       ];
-      animations = 1;
-      layer_animations = 1;
+      animations = 0;
+      layer_animations = 0;
 
       animation_type_open = "zoom";
       animation_type_close = "zoom";
@@ -38,8 +38,8 @@
 
       gap_inner_horizontal = 0;
       gap_inner_vertical = 0;
-      gap_outer_horizontal = 8;
-      gap_outer_vertical = 6;
+      gap_outer_horizontal = 0;
+      gap_outer_vertical = 0;
       # gap_inner_horizontal = 0;
       # gap_inner_vertical = 0;
       # gap_outer_horizontal = 0;
@@ -55,8 +55,8 @@
       group_bar_decorate_corner_radius = 0;
       group_bar_decorate_font_desc = "JetBrainsMono Bold 8";
 
-      blur = 1;
-      blur_layer = 1;
+      blur = 0;
+      blur_layer = 0;
       blur_optimized = 0;
       blur_params_radius = 2;
       blur_params_num_passes = 1;
@@ -69,7 +69,7 @@
       # unfocused_opacity = 0.78;
 
       border_radius = 0;
-      border_px = 1;
+      border_px = 0;
       focus_color = "0xFFFFFF66";
       border_color = "0xFFFFFF22";
 
