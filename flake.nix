@@ -95,6 +95,7 @@
         xfce = ["default"];
         gnome = ["coolio"];
         kde = ["default"];
+        cinnamon = ["default"];
         niri = ["dank"];
         hyprland = ["noctalia"];
       };

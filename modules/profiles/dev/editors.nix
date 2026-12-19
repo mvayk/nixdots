@@ -22,7 +22,7 @@ in {
     })
 
     (lib.mkIf cfg.editors.gui.enable {
-      environment.systemPackages = with pkgs; [neovide mousepad jetbrains.idea];
+      environment.systemPackages = with pkgs; [neovide mousepad intellij-idea];
     })
 
     (lib.mkIf cfg.emacs.enable {

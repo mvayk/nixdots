@@ -39,6 +39,7 @@
       maple-mono.NF
       annotation-mono
       nerd-fonts.droid-sans-mono
+      nerd-fonts.proggy-clean-tt
     ];
   };
 }
