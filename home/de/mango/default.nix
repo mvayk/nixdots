@@ -3,6 +3,7 @@
   inputs,
   theme,
   machine,
+  pkgs,
   ...
 }: let
   tags = lib.range 1 9;
@@ -27,6 +28,7 @@ in {
     #   dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
     #   systemctl --user restart xdg-desktop-portal xdg-desktop-portal-wlr pipewire wireplumber
     # '';
+    #env=DISPLAY,:2
     extraConfig = ''
       window_rule=no_blur:1,no_border:1,app_id:swayimg
       window_rule=no_blur:1,no_shadow:1,app_id:swayimg
@@ -49,6 +51,7 @@ in {
       trackpad_scroll_factor = 0.25;
       tag_animation_direction = 0;
       scroller_structs = 8;
+      focus_on_activate = 0;
 
       repeat_rate = 40;
       repeat_delay = 250;
@@ -104,6 +107,7 @@ in {
           "SUPER,f,togglemaximizescreen"
           "SUPER+SHIFT,f,togglefullscreen"
           "SUPER+SHIFT+CTRL,f,togglefakefullscreen"
+          "SUPER+CTRL,f,togglefakefullscreen"
           "SUPER,v,togglefloating"
           "SUPER,r,switch_proportion_preset"
 
@@ -181,7 +185,7 @@ in {
           "SUPER+SHIFT,SPACE,tag_special_tag"
 
           "SUPER,x,toggle_scratchpad"
-          "SUPER+SHIFT,x,minimized"
+          "SUPER+SHIFT,c,minimized"
           "SUPER,c,restore_minimized"
 
           "SUPER,b,togglegroupbar"
@@ -214,7 +218,7 @@ in {
       ];
 
       exec_once = [
-        "keepassxc"
+        #    "${pkgs.xwayland-satellite}/bin/xwayland-satellite :2"
       ];
     };
   };

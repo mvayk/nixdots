@@ -25,9 +25,10 @@ in {
           gamescopeSession.enable = true;
           extraCompatPackages = [pkgs.proton-ge-bin];
         };
+        # gamescope -W 2560 -H 1440 -r 240 -f -- %command%
         gamescope = {
           enable = true;
-          capSysNice = true;
+          #capSysNice = true;
         };
         gamemode.enable = true;
       };

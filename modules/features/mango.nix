@@ -38,5 +38,6 @@
     slurp
     satty
     wayfreeze
+    xwayland-satellite
   ];
 }
