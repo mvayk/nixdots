@@ -16,9 +16,12 @@
     };
 
     mango = {
-      #url = "github:mangowm/mango";
-      url = "github:mangowm/mango/91b13265bbb988bb4ac03ce470d183e24cbc3d77";
+      url = "github:mangowm/mango";
+      #url = "github:mangowm/mango/91b13265bbb988bb4ac03ce470d183e24cbc3d77";
+      inputs.nixpkgs.follows = "nixpkgs";
+
       inputs.scenefx.url = "git+https://github.com/wlrfx/scenefx?ref=refs/pull/208/head";
+      inputs.scenefx.inputs.nixpkgs.follows = "nixpkgs";
     };
 
     niri = {
@@ -64,14 +67,17 @@
 
     zjstatus = {
       url = "github:dj95/zjstatus";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     pwndbg = {
       url = "github:pwndbg/pwndbg";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     serpantinum = {
       url = "github:ilyamiro/serpantinum";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

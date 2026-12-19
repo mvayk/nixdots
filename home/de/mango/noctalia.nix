@@ -53,10 +53,11 @@
 
       border_radius = 0;
 
-      shadows = 1;
+      shadows = 0;
+      #layer_shadows = 0;
       shadow_only_floating = 0;
       shadows_size = 4;
-      shadows_blur = 0;
+      shadows_blur = 1;
       shadows_position_x = 0;
       shadows_position_y = 0;
       shadows_color = "0x00000060";
@@ -67,7 +68,7 @@
       group_bar_decorate_font_desc = "JetBrainsMono Bold 8";
 
       blur = 1;
-      blur_layer = 1;
+      blur_layer = 0;
       blur_optimized = 0;
       blur_params_radius = 2;
       blur_params_num_passes = 1;

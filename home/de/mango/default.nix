@@ -59,27 +59,16 @@ in {
       scroller_prefer_center = 0;
       scroller_proportion_preset = "0.5,0.333333,0.666667";
       tag_rule = [
-        "id:1,monitor_name:DP-3,layout_name:dwindle"
-        "id:2,monitor_name:DP-3,layout_name:dwindle"
-        "id:3,monitor_name:DP-3,layout_name:dwindle"
-        "id:4,monitor_name:DP-3,layout_name:dwindle"
-        "id:5,monitor_name:DP-3,layout_name:dwindle"
-        "id:6,monitor_name:DP-3,layout_name:dwindle"
-        "id:7,monitor_name:DP-3,layout_name:dwindle"
-        "id:8,monitor_name:DP-3,layout_name:dwindle"
-        "id:9,monitor_name:DP-3,layout_name:dwindle"
+        "id:1,layout_name:dwindle"
+        "id:2,layout_name:dwindle"
+        "id:3,layout_name:dwindle"
+        "id:4,layout_name:dwindle"
+        "id:5,layout_name:dwindle"
+        "id:6,layout_name:dwindle"
+        "id:7,layout_name:dwindle"
+        "id:8,layout_name:dwindle"
+        "id:9,layout_name:dwindle"
       ];
-      # tag_rule = [
-      #   "id:1,layout_name:scroller"
-      #   "id:2,layout_name:tile"
-      #   "id:3,layout_name:grid"
-      #   "id:4,layout_name:monocle"
-      #   "id:5,layout_name:deck"
-      #   "id:6,layout_name:center_tile"
-      #   "id:7,layout_name:dwindle"
-      #   "id:8,layout_name:vertical_scroller"
-      #   "id:9,layout_name:scroller"
-      # ];
 
       circle_layout = "scroller,tile,grid,fair,deck,center_tile,vertical_tile,right_tile,vertical_scrollbar,vertical_grid,vertical_deck,dwindle,fair,vertical_fair";
       monocle_tab_mode = 1;
