@@ -20,7 +20,7 @@ in {
       environment.systemPackages = with pkgs; [koboldcpp];
     })
     (lib.mkIf cfg.dev.enable {
-      environment.systemPackages = with pkgs; [opencode opencode-desktop];
+      environment.systemPackages = with pkgs; [aichat opencode opencode-desktop];
     })
   ];
 }
