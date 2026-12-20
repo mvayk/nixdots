@@ -13,6 +13,7 @@ in {
     cli.enable = mkSub cfg.enable "gdb, gef, radare2, rizin, strace, ltrace, frida, volatility";
     gui.enable = mkSub (cfg.enable && config.my.desktop.enable) "ghidra, binaryninja, imhex";
     java.enable = mkSub cfg.enable "recaf, jasmin";
+    expl.enable = mkSub cfg.enable "exploitation tools of all kinds";
   };
 
   config = lib.mkMerge [
@@ -49,6 +50,10 @@ in {
 
     (lib.mkIf cfg.java.enable {
       environment.systemPackages = with pkgs; [recaf-launcher jasmin];
+    })
+
+    (lib.mkIf cfg.expl.enable {
+      environment.systemPackages = with pkgs; [burpsuite chromium];
     })
   ];
 }

@@ -38,6 +38,7 @@
   my.dev.emacs.enable = false;
   my.reversing.cli.enable = true;
   my.reversing.gui.enable = true;
+  my.reversing.expl.enable = true;
 
   boot = {
     kernel.sysctl = {

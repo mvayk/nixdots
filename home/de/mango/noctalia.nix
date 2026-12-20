@@ -31,11 +31,11 @@
       zoom_initial_ratio = 0.6;
       zoom_end_ratio = 0.8;
 
-      animation_duration_move = 450;
-      animation_duration_open = 350;
-      animation_duration_tag = 350;
-      animation_duration_close = 250;
-      animation_duration_focus = 150;
+      animation_duration_move = 90;
+      animation_duration_open = 250;
+      animation_duration_tag = 200;
+      animation_duration_close = 350;
+      animation_duration_focus = 50;
 
       gap_inner_horizontal = 0;
       gap_inner_vertical = 0;

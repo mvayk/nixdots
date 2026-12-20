@@ -41,18 +41,41 @@ order = [ "default", "island" ]
         enabled = false
 
     [bar.island]
-    background_opacity = 0.8
-    center = [ "audio_visualizer", "media", "audio_visualizer" ]
+    center = []
     contact_shadow = true
-    end = [ "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery" ]
+    end = [ "input_volume", "notifications", "clock", "date", "group:g2" ]
     font_family = "SF Pro Rounded"
-    margin_edge = 8
-    margin_ends = "33%"
+    font_weight = 600
+    margin_edge = 6
+    margin_ends = "40%"
     radius = 15
-    start = [ "workspaces", "clock", "stopwatch_2" ]
+    start = [ "control-center", "workspaces", "group:g1" ]
 
         [bar.island.monitor.DP-3]
         margin_ends = "18%"
+
+        [[bar.island.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "primary"
+        id = "g1"
+        members = [ "media", "audio_visualizer" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 12.0
+
+        [[bar.island.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 0.0
+        enabled = true
+        fill = "surface"
+        id = "g2"
+        members = [ "tray", "battery", "volume", "brightness", "network", "bluetooth" ]
+        opacity = 1.0
+        padding = 0.0
 
 [bluetooth]
 connection_notifications = true
@@ -61,9 +84,11 @@ connection_notifications = true
 enabled = true
 
 [control_center]
+hidden_tabs = [ "screen-time" ]
+show_shortcut_labels = false
 sidebar = "none"
 sidebar_section = "none"
-width = 810
+width = 600
 
     [control_center.calendar]
     show_week_numbers = true
@@ -463,6 +488,7 @@ enabled = [ "ezequiel/mango_layouts", "mvayk/mvstopwatch", "noctalia/timer", "no
 
 [shell]
 avatar_path = "/home/mvayk/Pictures/G9rqK0MXQAEclQO.jpg"
+button_borders = false
 font_family = "JetBrainsMono NFP"
 polkit_agent = true
 screen_time_enabled = true
@@ -478,8 +504,8 @@ settings_window_translucent = true
     layout = "simple"
 
     [shell.panel]
+    control_center_position = "top_center"
     floating_offset = 0
-    open_near_click_control_center = true
     session_placement = "floating"
     transparency_mode = "glass"
     wallpaper_placement = "floating"
@@ -490,10 +516,10 @@ settings_window_translucent = true
 
 [theme]
 builtin = "Gruvbox"
-community_palette = "Garnet"
+community_palette = "Frutilla"
 mode = "dark"
 pure_black_dark = true
-source = "community"
+source = "wallpaper"
 wallpaper_scheme = "vibrant"
 
     [theme.templates]
@@ -525,10 +551,10 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     recursive = true
 
     [wallpaper.default]
-    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-3q7o6y.png"
 
     [wallpaper.last]
-    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-3q7o6y.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
@@ -537,10 +563,10 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-3q7o6y.png"
 
     [wallpaper.monitors.DP-4]
-    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-3q7o6y.png"
 
     [wallpaper.monitors.DP-5]
     path = "/home/mvayk/Pictures/wallpapers/27-Golden-Gate-Bridge.jpg"
@@ -549,7 +575,7 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-jx5w7y.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/mvayk/Pictures/wallpapers/wallpaper.png"
+    path = "/home/mvayk/Pictures/wallpapers/wallhaven-3q7o6y.png"
 
     [wallpaper.monitors.WL-1]
     path = "/home/mvayk/.cache/noctalia/mpvpaper/_home_mvayk_Pictures_wallpapers_Lyrith____________________rum28o5J5Vo__webm.jpg"
@@ -557,40 +583,59 @@ transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
     [[wallpaper.favorite]]
     path = "/home/mvayk/Pictures/wallpapers/wallhaven-9mzjwk.jpg"
 
+[widget.active_window]
+colorize_icons = true
+empty_label = " "
+icon_color = "primary"
+max_length = 40
+title_scroll = "always"
+
 [widget.audio_visualizer]
-color_2 = "on_primary"
+color_1 = "on_surface"
+color_2 = "on_hover"
+width = 40
 
 [widget.bar]
 type = "noctalia/timer:bar"
 
+[widget.battery]
+capsule_border_width = 0.0
+capsule_fill = "primary"
+
 [widget.clock]
-format = "{:%H:%M:%S}"
-show_glyph = false
+capsule_border_width = 0.0
+capsule_fill = "primary"
+
+[widget.control-center]
+enabled = false
+glyph = "snowflake"
+icon_color = "on_primary_container"
 
 [widget.date]
-enabled = false
 show_glyph = false
+
+[widget.input_volume]
+peek = true
 
 [widget.media]
 circular_album_art = true
 hide_when_no_media = true
-max_length = 230
+max_length = 145
 rotate_album_art = true
-show_progress = true
 title_scroll = "always"
 
 [widget.stopwatch]
-type = "mvayk/mvstopwatch:stopwatch"
-
-[widget.stopwatch_2]
 type = "mvayk/mvstopwatch:stopwatch"
 
 [widget.tray]
 drawer = true
 
 [widget.workspaces]
+capsule_border = "primary"
+capsule_fill = "surface"
+empty_color = "error_container"
 focused_output_only = true
 hide_when_empty = true
 labels_only_when_occupied = true
-occupied_color = "tertiary"
+occupied_color = "on_surface"
 style = "minimal"
