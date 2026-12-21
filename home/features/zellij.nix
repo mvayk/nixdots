@@ -205,22 +205,25 @@ in {
   '';
 
   xdg.configFile."zellij/layouts/monitor.kdl".text = ''
+    session_name "monitor"
+    attach_to_session true
+
     layout {
       default_tab_template {
         children
-        ${zjstatusPane}
       }
 
       tab name="system" focus=true {
-        pane split_direction="vertical" {
-          pane size="75%" command="btm"
-          pane split_direction="horizontal" {
-            pane command="nvtop"
-            pane size="20%" command="wiremix" {
-            }
-            pane size="10%" command="cava" {
+        pane split_direction="horizontal" {
+          pane size="65%" split_direction="vertical" {
+            pane size="60%" command="btm"
+            pane split_direction="horizontal" {
+              pane size="15%" command="wiremix"
+              pane size="15%" command="cava"
+              pane command="systemctl-tui"
             }
           }
+          pane command="nvtop"
         }
       }
     }

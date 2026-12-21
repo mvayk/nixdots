@@ -80,6 +80,7 @@ in {
         usbutils
         wiremix
         nvtop
+        systemctl-tui
       ];
     })
 
