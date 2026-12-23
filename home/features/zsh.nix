@@ -1,11 +1,4 @@
 {pkgs, ...}: {
-  home.packages = with pkgs; [
-    zsh-completions
-    bat
-    lsd
-    fd
-  ];
-
   home.sessionPath = [
     "$HOME/.local/bin"
     #    "$HOME/.cargo/bin"

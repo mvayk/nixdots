@@ -10,7 +10,6 @@
   ];
 
   programs.niri = {
-    enable = true;
     settings = {
       environment = {
         XDG_CURRENT_DESKTOP = "niri";

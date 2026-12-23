@@ -117,6 +117,12 @@
     auto-optimise-store = true;
   };
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
   # hey dont touch remember
   system.stateVersion = "25.05";
 }

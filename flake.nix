@@ -10,10 +10,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # sops-nix = {
+    #   url = "github:Mic92/sops-nix";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     mango = {
       url = "github:mangowm/mango";
@@ -44,21 +44,21 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake/beta";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
+    # zen-browser = {
+    #   url = "github:0xc000022070/zen-browser-flake/beta";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   inputs.home-manager.follows = "home-manager";
+    # };
 
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    firefox-nightly = {
-      url = "github:nix-community/flake-firefox-nightly";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # firefox-nightly = {
+    #   url = "github:nix-community/flake-firefox-nightly";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -85,7 +85,8 @@
     nixpkgs,
     nixpkgs-stable,
     home-manager,
-    sops-nix,
+    niri,
+    # sops-nix,
     zjstatus,
     spicetify-nix,
     serpantinum,
@@ -153,8 +154,10 @@
 
           ./hosts/${machine}/default.nix
           ./modules/features/${de}.nix
-
-          sops-nix.nixosModules.sops
+        ]
+        ++ lib.optional (de == "niri") niri.nixosModules.niri
+        ++ [
+          # sops-nix.nixosModules.sops
           spicetify-nix.nixosModules.default
           home-manager.nixosModules.home-manager
           serpantinum.nixosModules.default

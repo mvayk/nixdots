@@ -1,6 +1,5 @@
-{theme, ...}: {
-  imports = [
-    ./${theme}.nix
-    ../../wayland.nix
-  ];
+{lib, theme, ...}: {
+  imports =
+    lib.optionals (theme != "default") [./${theme}.nix]
+    ++ [../../wayland.nix];
 }

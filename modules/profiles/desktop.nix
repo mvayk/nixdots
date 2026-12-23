@@ -3,10 +3,10 @@
   lib,
   config,
   mkSub,
-  zen-browser,
+  # zen-browser,
   helium,
   spicetify-nix,
-  firefox-nightly,
+  # firefox-nightly,
   ...
 }: let
   cfg = config.my.desktop;

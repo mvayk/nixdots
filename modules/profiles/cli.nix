@@ -8,13 +8,16 @@
   cfg = config.my.cli;
 in {
   options.my.cli = {
-    enable = lib.mkEnableOption "all cli stuff";
-    main.enable = mkSub cfg.enable "cli tools";
-    fun.enable = mkSub cfg.enable "cli fun";
+    enable = lib.mkEnableOption "CLI tooling";
+    core.enable = mkSub cfg.enable "core CLI necessities";
+    docs.enable = mkSub false "man pages and documentation tools";
+    monitoring.enable = mkSub false "system and process monitoring tools";
+    network.enable = mkSub false "network diagnostics tools";
+    fun.enable = mkSub false "fun terminal toys";
   };
 
   config = lib.mkMerge [
-    (lib.mkIf cfg.main.enable {
+    (lib.mkIf cfg.core.enable {
       programs = {
         zsh.enable = true;
         git.enable = true;
@@ -26,6 +29,7 @@ in {
       };
 
       environment.systemPackages = with pkgs; [
+        zsh-completions
         curl
         wget
         file
@@ -42,25 +46,33 @@ in {
         atuin
         pay-respects
         zoxide
-        starship
+        # starship # disabled in home manager; oh-my-posh is used
+        # sops # sops-nix removed
+        # age # only needed with sops
+        gnupg
+        socat
+        openssh
+        lazygit
+        git-lfs
+        just
+        nix-search
+        usbutils
+      ];
+    })
+
+    (lib.mkIf cfg.docs.enable {
+      environment.systemPackages = with pkgs; [
         more
         most
         tldr
         man-pages
         man-pages-posix
-        sops
-        age
-        gnupg
-        socat
-        openssh
-        gping
-        trippy
-        bandwhich
-        lazygit
-        git-lfs
-        just
-        hyperfine
-        nix-search
+        glow
+      ];
+    })
+
+    (lib.mkIf cfg.monitoring.enable {
+      environment.systemPackages = with pkgs; [
         btop
         procs
         fastfetch
@@ -73,21 +85,28 @@ in {
         s-tui
         sampler
         glances
-        iftop
-        nethogs
         bottom
         lnav
-        usbutils
+        hyperfine
         wiremix
         nvtop
         systemctl-tui
-        glow
+      ];
+    })
+
+    (lib.mkIf cfg.network.enable {
+      environment.systemPackages = with pkgs; [
+        gping
+        trippy
+        bandwhich
+        iftop
+        nethogs
       ];
     })
 
     (lib.mkIf cfg.fun.enable {
       environment.systemPackages = with pkgs; [
-        trippy
+        # trippy # moved to my.cli.network
         genact
         # hollywood | broken
         binocle

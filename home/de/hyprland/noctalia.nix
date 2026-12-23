@@ -100,5 +100,5 @@
     };
   };
 
-  xdg.configFile."hypr/layerrules.conf".source = ../../../../features/hyprland/layerrules.conf;
+  xdg.configFile."hypr/layerrules.conf".source = ../../features/hyprland/layerrules.conf;
 }
