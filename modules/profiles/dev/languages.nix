@@ -20,6 +20,7 @@ in {
     node.enable = mkSub cfg.enable "Node.js";
     bash.enable = mkSub cfg.enable "Bash";
     nix.enable = mkSub cfg.enable "Nix: nil, alejandra";
+    glsl.enable = mkSub cfg.enable "glsl_analyzer";
   };
 
   config = lib.mkMerge [
@@ -46,7 +47,7 @@ in {
         enable = true;
         package = pkgs.openjdk25;
       };
-      environment.systemPackages = [pkgs.openjdk25 (lib.lowPrio pkgs.openjdk21) (lib.lowPrio pkgs.openjdk17)];
+      environment.systemPackages = [pkgs.jdt-language-server pkgs.openjdk25 pkgs.gradle (lib.lowPrio pkgs.openjdk21) (lib.lowPrio pkgs.openjdk17)];
     })
 
     (lib.mkIf cfg.lua.enable {
@@ -65,6 +66,12 @@ in {
     (lib.mkIf cfg.bash.enable {
       environment.systemPackages = with pkgs; [
         bash-language-server
+      ];
+    })
+
+    (lib.mkIf cfg.glsl.enable {
+      environment.systemPackages = with pkgs; [
+        glsl_analyzer
       ];
     })
 

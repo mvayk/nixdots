@@ -31,6 +31,7 @@
   my.hardware.info.enable = false;
   my.ai.enable = true;
   my.dev.enable = true;
+  my.dev.java.enable = true;
   my.ai.tools.enable = true;
   my.gaming.enable = true;
   my.gaming.games.enable = false;

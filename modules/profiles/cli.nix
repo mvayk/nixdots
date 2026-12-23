@@ -81,6 +81,7 @@ in {
         wiremix
         nvtop
         systemctl-tui
+        glow
       ];
     })
 

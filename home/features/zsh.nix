@@ -76,8 +76,8 @@
       clear = "clear && mtodo list";
       cat = "bat --paging=never";
 
-      ls = "lsd";
-      ll = "lsd -l";
+      ls = "lsd -l";
+      ll = "lsd";
       la = "lsd -a";
       lla = "lsd -la";
       lt = "lsd --tree --depth 2";
