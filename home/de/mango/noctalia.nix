@@ -93,7 +93,7 @@
 
       bind = [
         "SUPER,o,spawn,noctalia msg session lock"
-        "NONE,Pause,spawn,noctalia msg mic-mute"
+        "NONE,Home,spawn,noctalia msg mic-mute"
         "SUPER,semicolon,spawn_shell,noctalia msg panel-toggle launcher \"/emo \""
         "SUPER,i,spawn_shell,noctalia msg panel-toggle launcher \"/calc \""
         "SUPER,a,spawn,noctalia msg panel-toggle launcher"

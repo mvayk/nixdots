@@ -171,7 +171,7 @@ in {
           "SUPER,Tab,overcircle,next"
           "SUPER+SHIFT,Tab,overcircle,prev"
 
-          "NONE,End,spawn,/etc/nixos/modules/features/mango/screenshot.sh freeze-region"
+          "SUPER,Home,spawn,/etc/nixos/modules/features/mango/screenshot.sh freeze-region"
 
           "ALT,Tab,switcher,next"
           "ALT+SHIFT,Tab,switcher,prev"

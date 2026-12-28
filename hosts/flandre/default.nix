@@ -30,6 +30,8 @@
   my.bundles.workstation.enable = true;
   my.hardware.info.enable = false;
   my.ai.enable = true;
+  my.cli.docs.enable = true;
+  my.cli.monitoring.enable = true;
   my.dev.enable = true;
   my.dev.java.enable = true;
   my.ai.tools.enable = true;

@@ -55,6 +55,7 @@
         "copypath"
         "history-substring-search"
       ];
+      theme = "geoffgarside";
     };
 
     plugins = [
@@ -66,7 +67,7 @@
 
     shellAliases = {
       vim = "nvim";
-      clear = "clear && mtodo list";
+      #clear = "clear && mtodo list";
       cat = "bat --paging=never";
 
       ls = "lsd -l";
@@ -120,9 +121,7 @@
       zstyle ':fzf-tab:*' fzf-bindings 'ctrl-j:down' 'ctrl-k:up'
       zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd -1 --color=always $realpath'
 
-      eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/config.json)"
-
-      mtodo list
     '';
+    #eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/config.json)"
   };
 }

@@ -149,30 +149,31 @@
     in
       lib.nixosSystem {
         specialArgs = args;
-        modules = [
-          {nixpkgs.hostPlatform = system;}
+        modules =
+          [
+            {nixpkgs.hostPlatform = system;}
 
-          ./hosts/${machine}/default.nix
-          ./modules/features/${de}.nix
-        ]
-        ++ lib.optional (de == "niri") niri.nixosModules.niri
-        ++ [
-          # sops-nix.nixosModules.sops
-          spicetify-nix.nixosModules.default
-          home-manager.nixosModules.home-manager
-          serpantinum.nixosModules.default
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = args;
-              backupFileExtension = "backup";
-              users.mvayk = import ./users/mvayk/home.nix;
-            };
-          }
+            ./hosts/${machine}/default.nix
+            ./modules/features/${de}.nix
+          ]
+          ++ lib.optional (de == "niri") niri.nixosModules.niri
+          ++ [
+            # sops-nix.nixosModules.sops
+            spicetify-nix.nixosModules.default
+            home-manager.nixosModules.home-manager
+            serpantinum.nixosModules.default
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = args;
+                backupFileExtension = "backup";
+                users.mvayk = import ./users/mvayk/home.nix;
+              };
+            }
 
-          ./users/mvayk/system.nix
-        ];
+            ./users/mvayk/system.nix
+          ];
       };
   in {
     nixosConfigurations = lib.listToAttrs (

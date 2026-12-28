@@ -1,13 +1,11 @@
 {
   pkgs,
-  inputs,
   lib,
-  config,
   ...
 }: {
   imports = [
-    ../../features/ghostty.nix
     ../../wayland.nix
+    ./ghostty.nix
   ];
 
   /*
@@ -30,8 +28,14 @@
   '';
   */
 
+  programs.oh-my-posh = {
+    enable = lib.mkForce false;
+    enableZshIntegration = lib.mkForce false;
+  };
+
   home.packages = with pkgs; [
     # plasma-panel-colorizer
     # kwin-effects-glass.packages.${pkgs.stdenv.hostPlatform.system}.default
+    kdePackages.qtstyleplugin-kvantum
   ];
 }

@@ -22,10 +22,8 @@ in {
 
     (lib.mkIf cfg.core.enable {
       fonts.packages = with pkgs; [
-        annotation-mono
         nerd-fonts.jetbrains-mono
         nerd-fonts.agave
-        nerd-fonts.proggy-clean-tt
         nerd-fonts.symbols-only
         noto-fonts
         noto-fonts-color-emoji
@@ -52,6 +50,8 @@ in {
         nerd-fonts.tinos
         nerd-fonts.open-dyslexic
         nerd-fonts.droid-sans-mono
+        nerd-fonts.proggy-clean-tt
+        annotation-mono
       ];
     })
 

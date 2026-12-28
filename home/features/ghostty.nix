@@ -1,8 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
+{lib, ...}: {
   programs.ghostty = {
     settings = {
       keybind = [
@@ -13,9 +9,9 @@
       confirm-close-surface = false;
       clipboard-write = "allow";
       shell-integration-features = lib.mkDefault ["ssh-env,ssh-terminfo"];
-      theme = lib.mkDefault "Dream Onward";
+      theme = lib.mkDefault "Builtin Dark";
       shell-integration = ["zsh"];
-      font-family = "Annotation Mono";
+      font-family = lib.mkDefault "SpaceMono Nerd Font Mono";
       #copy-on-select = "clipboard";
       #font-style = "Medium";
       #adjust-cell-height = "+20%";

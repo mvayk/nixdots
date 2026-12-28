@@ -23,5 +23,6 @@
     # kdePackages.qtstyleplugin-kvantum
     # nwg-look
     papirus-icon-theme
+    nerd-fonts.dejavu-sans-mono
   ];
 }
