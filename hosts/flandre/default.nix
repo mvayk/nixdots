@@ -34,6 +34,7 @@
   my.cli.monitoring.enable = true;
   my.dev.enable = true;
   my.dev.java.enable = true;
+  my.dev.libs.graphics.enable = true;
   my.ai.tools.enable = true;
   my.gaming.enable = true;
   my.gaming.games.enable = false;
@@ -67,6 +68,7 @@
   };
 
   networking.hostName = "flandre";
+  networking.firewall.interfaces.virbr0.allowedTCPPorts = [8001];
 
   hardware.enableRedistributableFirmware = true;
 
