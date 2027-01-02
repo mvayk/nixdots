@@ -30,6 +30,7 @@
   my.ai.dev.enable = true;
   my.dev.editors.terminal.enable = true;
   my.dev.emacs.enable = false;
+  my.gaming.steam.enable = true;
   my.cli.enable = true;
 
   networking.hostName = "coerxion";
@@ -39,6 +40,13 @@
   };
 
   boot.initrd.availableKernelModules = ["i915"];
+
+  hardware = {
+    opentabletdriver = {
+      enable = true;
+      daemon.enable = true;
+    };
+  };
 
   services = {
     logrotate.checkConfig = false;
@@ -86,5 +94,6 @@
   };
 
   environment.systemPackages = with pkgs; [
+    prismlauncher
   ];
 }

@@ -26,10 +26,10 @@
         accel_profile = "flat",
         force_no_accel = 1,
         follow_mouse = 1,
-        sensitivity = 1,
+        sensitivity = 0,
         touchpad = {
           natural_scroll = false,
-          scroll_factor = 0.25,
+          scroll_factor = 0.5,
         },
       },
 
